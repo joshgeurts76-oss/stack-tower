@@ -2244,6 +2244,92 @@
       .partner-name{display:block;font-family:"Fredoka","Nunito",sans-serif;font-weight:800;font-size:1.1rem;color:var(--ink);overflow-wrap:break-word}
       .partner-sub{display:block;font-weight:700;font-size:.82rem;color:#0f766e}
       .sim-badge{flex:0 0 auto;background:#0f766e;color:#fff;border-radius:999px;padding:.28rem .65rem;font-weight:900;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+      /* ============ Feedback 2: packs on top, Daily chip clear of tower,
+         star/treat fly-to-wallet, season track + quests, weekly ach ============ */
+      .crew-pulls.top-packs{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:0}
+      .crew-pulls.top-packs .pull-btn{width:100%;min-height:3.2rem}
+      .crew-pulls.top-packs #pullBuilderLegendaryBtn,.crew-pulls.top-packs #pullPetLegendaryBtn,
+      .crew-pulls.top-packs #previewBuilderLegendaryBtn,.crew-pulls.top-packs #previewPetLegendaryBtn{grid-column:1/-1}
+      .save-chip{display:inline-block;background:#dc2626;color:#fff;font-family:"Fredoka",sans-serif;font-weight:800;font-size:.72rem;border-radius:999px;padding:.12rem .5rem;vertical-align:.12em}
+      /* Daily Tower progress: slim chip bottom-left, never over tower top / sliding block / drop path */
+      #dailyPanel{top:auto;bottom:calc(.7rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:.6rem;right:auto;width:min(15.5rem,calc(100% - 5.4rem));background:rgba(236,253,245,.96);border-color:#0f766e;padding:.4rem .6rem}
+      #dailyPanel .cp-name{font-size:.82rem}
+      #dailyPanel .cp-sub{font-size:.7rem;color:#065f46}
+      /* fly-to-wallet */
+      #flyLayer{position:absolute;inset:0;z-index:95;pointer-events:none;overflow:hidden}
+      .fly-ic{position:absolute;width:1.7rem;height:1.7rem;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 3px 5px rgba(20,40,60,.45));will-change:transform,opacity}
+      .fly-ic .star-ic{width:1.7rem;height:1.7rem}
+      .fly-ic .treat-ic{width:1.9rem;height:1.5rem}
+      .mw-seg.wallet-pulse,.wseg.wallet-pulse{animation:walletPulse .65s ease}
+      @keyframes walletPulse{0%{transform:scale(1)}35%{transform:scale(1.28);background:#fef3c7;box-shadow:0 0 0 3px #f59e0b}100%{transform:scale(1)}}
+      .earn-chip.star-treat{animation:earnGlow 1.6s ease 2;border-color:#f59e0b;background:#fffbeb}
+      @keyframes earnGlow{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 3px rgba(245,158,11,.65),0 4px 14px rgba(245,158,11,.45)}}
+      @media (prefers-reduced-motion: reduce){.mw-seg.wallet-pulse,.wseg.wallet-pulse,.earn-chip.star-treat{animation:none}}
+      /* achievements lifetime/weekly */
+      .ach-sec-head{display:flex;align-items:center;gap:.5rem;margin:.9rem 0 .3rem;font-family:"Fredoka",sans-serif;font-weight:800;font-size:1rem;color:var(--ink)}
+      .ach-sec-head:first-child{margin-top:.2rem}
+      .scope-chip{display:inline-block;background:#0f766e;color:#fff;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:.16rem .55rem}
+      .scope-chip.weekly{background:#b45309}
+      /* season header + track + quests (Timeline-style pattern, Stack colours) */
+      .season-banner{background:linear-gradient(160deg,#164e63,#0f766e);border:2px solid #134e4a;border-radius:16px;padding:.8rem .9rem;color:#fff;text-align:center}
+      .season-banner .sb-theme{font-family:"Titan One","Fredoka",sans-serif;font-size:1.55rem;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.3)}
+      .season-banner .sb-sub{font-weight:800;font-size:.82rem;color:#ccfbf1;margin-top:.1rem}
+      .season-count{display:inline-flex;align-items:center;gap:.45rem;background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:999px;padding:.3rem .8rem;font-weight:800;font-size:.86rem;margin-top:.55rem}
+      .season-count b{color:#fde68a}
+      .season-head-row{display:flex;align-items:center;gap:.6rem;margin:.7rem 0 .2rem}
+      .tier-diamond{flex:0 0 auto;width:2.7rem;height:2.7rem;background:linear-gradient(145deg,#38bdf8,#0369a1);border:2px solid #0c4a6e;transform:rotate(45deg);border-radius:.55rem;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(12,74,110,.5)}
+      .tier-diamond span{transform:rotate(-45deg);font-family:"Fredoka",sans-serif;font-weight:800;font-size:1.15rem;color:#fff}
+      .season-ptsbar{flex:1 1 auto;min-width:0}
+      .season-ptsbar .sp-track{position:relative;height:1.55rem;background:#1c2b3a;border:2px solid #1c2b3a;border-radius:999px;overflow:hidden}
+      .season-ptsbar .sp-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .5s ease}
+      .season-ptsbar .sp-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:800;color:#fff;font-size:.92rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+      .season-pass-btn{flex:0 0 auto}
+      .season-col-heads{display:grid;grid-template-columns:1fr 3.2rem 1fr;gap:.4rem;margin:.65rem 0 .35rem;position:sticky;top:0;z-index:3}
+      .season-col-heads .sch{text-align:center;font-family:"Fredoka",sans-serif;font-weight:800;font-size:.95rem;border-radius:12px;padding:.5rem .3rem;border:2px solid #1c2b3a}
+      .season-col-heads .sch.free{background:#e0f2fe;color:#075985}
+      .season-col-heads .sch.pass{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#451a03}
+      .season-track{position:relative;display:grid;gap:.55rem;padding:.2rem 0 .4rem}
+      .season-track::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:.34rem;transform:translateX(-50%);background:#cbd5e1;border-radius:99px}
+      .season-track .st-fill{position:absolute;left:50%;top:0;width:.34rem;transform:translateX(-50%);background:#22c55e;border-radius:99px;z-index:1}
+      .season-tier-row{position:relative;z-index:2;display:grid;grid-template-columns:1fr 3.2rem 1fr;gap:.4rem;align-items:center}
+      .tier-circle{justify-self:center;width:2.3rem;height:2.3rem;border-radius:50%;background:#94a3b8;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(20,40,60,.35);display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:800;color:#fff;font-size:1rem}
+      .season-tier-row.reached .tier-circle{background:#22c55e}
+      .season-tier-row.current .tier-circle{background:#f59e0b;transform:scale(1.18)}
+      .season-cell{position:relative;border:2px solid #1c2b3a;border-radius:14px;min-height:4.6rem;padding:.45rem .35rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.12rem;font-family:"Fredoka",sans-serif;font-weight:800;color:#1c2b3a;background:#f0f9ff;text-align:center;width:100%}
+      .season-cell.pass{background:#fffbeb}
+      .season-cell .sc-amt{font-size:1.05rem;line-height:1}
+      .season-cell .sc-ic{display:flex;align-items:center;justify-content:center;min-height:1.7rem}
+      .season-cell .sc-ic .coin-dot,.season-cell .sc-ic .gem-ic,.season-cell .sc-ic .star-ic{width:1.7rem;height:1.7rem}
+      .season-cell .sc-ic .brick-ic{width:2rem;height:1.25rem}
+      .season-cell .sc-ic .treat-ic{width:2rem;height:1.55rem}
+      .season-cell .sc-lbl{font-size:.66rem;font-weight:800;color:#64748b;line-height:1.15}
+      .season-cell.locked{filter:grayscale(.75);opacity:.62}
+      .season-cell .sc-lock{position:absolute;top:.28rem;right:.4rem;font-size:.85rem}
+      .season-cell.claimable{cursor:pointer;animation:earnGlow 1.5s ease infinite;border-color:#d97706}
+      .season-cell .sc-claim{background:#22c55e;color:#052e12;border-radius:999px;padding:.14rem .65rem;font-size:.78rem}
+      .season-cell.claimed{opacity:.85}
+      .season-cell .sc-check{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:900;color:#16a34a;text-shadow:0 2px 0 #fff,0 4px 10px rgba(22,163,74,.4);pointer-events:none}
+      .season-subtabs{display:flex;gap:.5rem;margin:.8rem auto .2rem;max-width:20rem}
+      .season-subtabs button{flex:1;min-height:3rem;border-radius:14px;border:2px solid #1c2b3a;font-family:"Fredoka",sans-serif;font-weight:800;font-size:1.02rem;background:#e2e8f0;color:#334155;cursor:pointer}
+      .season-subtabs button[aria-selected="true"]{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 3px 0 rgba(146,64,14,.55)}
+      .quest-sec-head{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .5rem}
+      .quest-sec-head::before,.quest-sec-head::after{content:"";flex:1;height:.32rem;border-radius:99px;background:#f59e0b}
+      .quest-sec-head .qsh{background:linear-gradient(180deg,#fbbf24,#f59e0b);border:2px solid #92400e;color:#451a03;font-family:"Fredoka",sans-serif;font-weight:800;border-radius:12px;padding:.42rem 1rem;font-size:1rem}
+      .quest-refresh{text-align:right;font-weight:800;font-size:.8rem;color:var(--muted);margin:-.2rem 0 .45rem}
+      .quest-refresh b{color:#b45309}
+      .quest-card{display:flex;gap:.6rem;background:#f0fdfa;border:2px solid #99f6e4;border-radius:16px;padding:.65rem .7rem;margin-bottom:.55rem;align-items:stretch}
+      .quest-card .q-main{flex:1 1 auto;min-width:0}
+      .quest-card .q-txt{font-family:"Fredoka",sans-serif;font-weight:700;font-size:1rem;color:#1c2b3a;line-height:1.3}
+      .quest-card .q-bar{position:relative;height:1.3rem;background:#1c2b3a;border-radius:999px;overflow:hidden;margin-top:.45rem}
+      .quest-card .q-fill{height:100%;background:linear-gradient(90deg,#14b8a6,#2dd4bf)}
+      .quest-card .q-prog{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:.82rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+      .quest-card .q-side{flex:0 0 6.2rem;display:flex;flex-direction:column;gap:.4rem}
+      .quest-card .q-pts{display:flex;align-items:center;justify-content:center;gap:.35rem;background:#164e63;color:#fff;border-radius:10px;padding:.4rem .3rem;font-family:"Fredoka",sans-serif;font-weight:800}
+      .quest-card .q-pts .gem-ic{width:1rem;height:1rem}
+      .quest-card .q-btn{min-height:2.6rem;border-radius:10px;border:2px solid #9a3412;background:linear-gradient(180deg,#fb923c,#ea580c);color:#fff;font-family:"Fredoka",sans-serif;font-weight:800;font-size:.82rem;cursor:pointer;padding:.3rem}
+      .quest-card .q-btn.claim{background:linear-gradient(180deg,#4ade80,#22c55e);border-color:#15803d;color:#052e12;font-size:.95rem}
+      .quest-card.done{opacity:.75}
+      .quest-card .q-done{display:flex;align-items:center;justify-content:center;background:#dcfce7;color:#166534;border-radius:10px;font-family:"Fredoka",sans-serif;font-weight:800;min-height:2.6rem}
     </style>
   </head>
   <body>
@@ -2308,6 +2394,7 @@
 
       <!-- Wallet-change toast: every credit names its source -->
       <div id="walletToast" role="status" aria-live="polite"></div>
+      <div id="flyLayer" aria-hidden="true"></div>
 
       <!-- Menu wallet: your five balances, pinned in the top corner above
            every menu overlay — most importantly the shop tabs, where you
@@ -2461,6 +2548,7 @@
             <div id="challengeBoxMenu"></div>
           </section>
             <div class="btn-row"><button class="btn btn-primary" id="playDailyBtn" type="button">▶ Play Daily Tower</button></div>
+            <p class="note" style="text-align:center"><b>40+ floors</b> pays a daily Stars + Treats bonus: 40+ ★2 🦴2 · 50+ ★3 🦴3 · 60+ ★4 🦴4 · 70+ ★5 🦴5 · 80+ ★6 🦴6 — <b>×2 with Season Pass active</b>. Best result each day, step-up pays the difference.</p>
             <div class="shop-list">
               <button class="shop-item" type="button" id="dailyRewardBtn"><span class="tx"><span class="nm">Daily Reward — FREE</span><span class="ds" id="dailyRewardDs">Claim today: <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 40 · <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 6 · <span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> 8 (Lv 2+)</span></span><span class="pr">FREE</span></button>
             </div>
@@ -2534,9 +2622,9 @@
           <div class="arsenal">
             <h3><span class="coin-dot" aria-hidden="true"></span> The Arsenal — coins buy damage</h3>
             <div class="shop-list">
-              <button class="shop-item" type="button" data-buy-dmg="tremor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l4-5 3 4 4-7 3 5 2-3 4 6"/></svg></span><span class="tx"><span class="nm">Tremor</span><span class="ds">Sabotage: −1 rival floor · Solo: clears an obstacle + 3 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>20</span></button>
-              <button class="shop-item" type="button" data-buy-dmg="demo"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z"/></svg></span><span class="tx"><span class="nm">Demolition</span><span class="ds">Sabotage: −3 rival floors · Solo: clears an obstacle + 9 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>45</span></button>
-              <button class="shop-item" type="button" data-buy-dmg="quake"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2.5 5 2.5S9.5 8 12 8s2.5 2.5 5 2.5S19.5 8 22 8M2 15c2.5 0 2.5 2.5 5 2.5S9.5 15 12 15s2.5 2.5 5 2.5 2.5-2.5 5-2.5"/></svg></span><span class="tx"><span class="nm">Earthquake</span><span class="ds">Sabotage: −5 rival floors, can topple them · Solo: clears an obstacle + 15 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>80</span></button>
+              <button class="shop-item" type="button" data-buy-dmg="tremor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l4-5 3 4 4-7 3 5 2-3 4 6"/></svg></span><span class="tx"><span class="nm">Tremor</span><span class="ds">Sabotage: −1 rival floor · Solo: clears an obstacle + 3 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>35</span></button>
+              <button class="shop-item" type="button" data-buy-dmg="demo"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z"/></svg></span><span class="tx"><span class="nm">Demolition</span><span class="ds">Sabotage: −3 rival floors · Solo: clears an obstacle + 9 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>75</span></button>
+              <button class="shop-item" type="button" data-buy-dmg="quake"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2.5 5 2.5S9.5 8 12 8s2.5 2.5 5 2.5S19.5 8 22 8M2 15c2.5 0 2.5 2.5 5 2.5S9.5 15 12 15s2.5 2.5 5 2.5 2.5-2.5 5-2.5"/></svg></span><span class="tx"><span class="nm">Earthquake</span><span class="ds">Sabotage: −5 rival floors, can topple them · Solo: clears an obstacle + 15 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>130</span></button>
             </div>
             <p id="arsenalInv" style="font-weight:700;color:var(--ink)"></p>
             <div class="power-sec"><h3>⚡ Power Core — real power</h3><p class="cosmetic-line">Not cosmetic — this helps in-game.</p>
@@ -2545,7 +2633,7 @@
               <button class="shop-item" type="button" data-buy-core="2"><span class="tx"><span class="nm">Power Core Lv 2</span><span class="ds">+2 starting charges of each power-up, every run</span></span><span class="pr"><svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 300</span></button>
               <button class="shop-item" type="button" data-buy-core="3"><span class="tx"><span class="nm">Power Core Lv 3 — MAX power</span><span class="ds">+3 starting charges of each power-up, every run</span></span><span class="pr"><svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 900</span></button>
               <button class="shop-item" type="button" data-buy-revive-token="1"><span class="tx"><span class="nm">Extra Revive Token</span><span class="ds">One extra revive in a run (normally 1 per run). You have <span id="reviveTokenCount">0</span></span></span><span class="pr"><svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 75</span></button>
-              <button class="shop-item" type="button" id="buyReviveCoinBtn"><span class="tx"><span class="nm">Extra Revive Token — pay <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span></span><span class="ds">Same token, bought with <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> instead of <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> — the big sink. You have <span id="reviveTokenCount2">0</span></span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>600</span></button>
+              <button class="shop-item" type="button" id="buyReviveCoinBtn"><span class="tx"><span class="nm">Extra Revive Token — pay <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span></span><span class="ds">Same token, bought with <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> instead of <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> — the big sink. You have <span id="reviveTokenCount2">0</span></span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>900</span></button>
             </div>
             <p id="coreNote" style="font-weight:700;color:var(--ink)"></p></div>
           </div>
@@ -2689,7 +2777,7 @@
             </div>
             <p class="price-note" style="margin-top:.9rem"><span class="coin-dot" aria-hidden="true"></span> Coins</p>
             <div class="shop-list">
-              <button class="shop-item" type="button" data-iap="coin_small"><span class="tx"><span class="nm">Small Coin Pack</span><span class="ds"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 600 · ≈ 1½ days of free <span class="coin-dot" aria-hidden="true"></span> — enough for a Revive Token (<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 600) · Simulated</span></span><span class="pr">$0.99 sim</span></button>
+              <button class="shop-item" type="button" data-iap="coin_small"><span class="tx"><span class="nm">Small Coin Pack</span><span class="ds"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 600 · ≈ 1½ days of free <span class="coin-dot" aria-hidden="true"></span> — enough for a Revive Token (<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 900) · Simulated</span></span><span class="pr">$0.99 sim</span></button>
               <button class="shop-item" type="button" data-iap="coin_bundle"><span class="tx"><span class="nm">Coin Bundle</span><span class="ds"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 2,500 · ≈ 1 week of free <span class="coin-dot" aria-hidden="true"></span> · Simulated</span></span><span class="pr">$2.99 sim</span></button>
               <button class="shop-item" type="button" data-iap="coin_vault"><span class="tx"><span class="nm">Coin Vault</span><span class="ds"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 8,000 · ≈ 3 weeks of free <span class="coin-dot" aria-hidden="true"></span> · Simulated</span></span><span class="pr">$6.99 sim</span></button>
             </div>
@@ -2746,17 +2834,17 @@
           </nav>
           <div class="shop-panel" id="overPanel-powerups" role="tabpanel" aria-labelledby="overTab-powerups">
           <div class="buy-row" id="buyRow">
-            <button class="buy-btn" type="button" data-buy="widen" title="Widen helps vs obstacles — a full-width block dropped centred over a no-build zone rests on both sides and bridges it whole">+ Widen · <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 15</button>
-            <button class="buy-btn" type="button" data-buy="slow">+ Slow-Mo · <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 15</button>
-            <button class="buy-btn" type="button" data-buy="shield" title="Shield — saves you once, any mode: a total miss, or one obstacle hit in solo">+ Shield · <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 25</button>
+            <button class="buy-btn" type="button" data-buy="widen" title="Widen helps vs obstacles — a full-width block dropped centred over a no-build zone rests on both sides and bridges it whole">+ Widen · <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 25</button>
+            <button class="buy-btn" type="button" data-buy="slow">+ Slow-Mo · <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 25</button>
+            <button class="buy-btn" type="button" data-buy="shield" title="Shield — saves you once, any mode: a total miss, or one obstacle hit in solo">+ Shield · <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 40</button>
           </div>
           </div><!-- /overPanel-powerups -->
           <div class="shop-panel" id="overPanel-damage" role="tabpanel" aria-labelledby="overTab-damage" hidden>
           <p class="shop-head"><span class="coin-dot" aria-hidden="true"></span> Damage — Sabotage: damage rival · Solo: clear obstacles</p>
           <div class="shop-list">
-            <button class="shop-item" type="button" data-buy-dmg="tremor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l4-5 3 4 4-7 3 5 2-3 4 6"/></svg></span><span class="tx"><span class="nm">Tremor</span><span class="ds">Sabotage: −1 rival floor · Solo: clears an obstacle + 3 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>20</span></button>
-            <button class="shop-item" type="button" data-buy-dmg="demo"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z"/></svg></span><span class="tx"><span class="nm">Demolition</span><span class="ds">Sabotage: −3 rival floors · Solo: clears an obstacle + 9 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>45</span></button>
-            <button class="shop-item" type="button" data-buy-dmg="quake"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2.5 5 2.5S9.5 8 12 8s2.5 2.5 5 2.5S19.5 8 22 8M2 15c2.5 0 2.5 2.5 5 2.5S9.5 15 12 15s2.5 2.5 5 2.5 2.5-2.5 5-2.5"/></svg></span><span class="tx"><span class="nm">Earthquake</span><span class="ds">Sabotage: −5 rival floors, can topple them · Solo: clears an obstacle + 15 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>80</span></button>
+            <button class="shop-item" type="button" data-buy-dmg="tremor"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l4-5 3 4 4-7 3 5 2-3 4 6"/></svg></span><span class="tx"><span class="nm">Tremor</span><span class="ds">Sabotage: −1 rival floor · Solo: clears an obstacle + 3 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>35</span></button>
+            <button class="shop-item" type="button" data-buy-dmg="demo"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z"/></svg></span><span class="tx"><span class="nm">Demolition</span><span class="ds">Sabotage: −3 rival floors · Solo: clears an obstacle + 9 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>75</span></button>
+            <button class="shop-item" type="button" data-buy-dmg="quake"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2.5 5 2.5S9.5 8 12 8s2.5 2.5 5 2.5S19.5 8 22 8M2 15c2.5 0 2.5 2.5 5 2.5S9.5 15 12 15s2.5 2.5 5 2.5 2.5-2.5 5-2.5"/></svg></span><span class="tx"><span class="nm">Earthquake</span><span class="ds">Sabotage: −5 rival floors, can topple them · Solo: clears an obstacle + 15 clear floors</span></span><span class="pr"><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span>130</span></button>
           </div>
           </div><!-- /overPanel-damage -->
           <div class="btn-row">
@@ -2831,11 +2919,11 @@
             <details><summary>How do I beat obstacles? Wider blocks?</summary><p><b>Bridging a no-build zone:</b> drop your block so it <b>covers the whole red zone and rests on the tower on BOTH sides of the red</b>. It then spans the red like a bridge over a gap — it stays whole, nothing is eaten, and you keep your full width (“BRIDGED IT!”). Resting on only one side is not a bridge — the red eats that slice. A zone sitting at one edge can't be bridged; land on the clear side instead. <b>Widen helps vs obstacles</b> — a wider block is wider than the tower top, so a centred wide drop bridges a zone easily, keeps overlap when <b>wind</b> pushes it, and can land around a <b>barrier</b>. Counters: <b>Widen</b> power-up (next block full width), the Concreter Builder's <b>Wide Pour</b> active (next block full width), Rivet Rex's Rivet Lock (widens the block), <b>Slow-Mo</b> to time a drop between gusts / birds / barrier passes, <b>Shield</b> to survive one obstacle hit (a bird clip or a full red-zone landing), and simply <b>waiting</b> — moving obstacles pass. <b>Trade-off:</b> wide blocks slide ~15% slower and a <b>wide Perfect pays half the bonus coins</b> of a narrow Perfect — width is safety, narrow is score. You choose per drop.</p></details>
             <details><summary>Shield — is it Sabotage only?</summary><p><b>No — Shield works in every mode.</b> Arm it and it saves you once: it blocks a total miss (your block is re-dropped at 60% width instead of ending the run), and in solo modes it also blocks <b>one obstacle hit</b> — a bird clip or a full red-zone landing that would otherwise cost you. It is spent the moment it saves you, in any mode.</p></details>
             <details><summary>Damage — is it Sabotage only?</summary><p>Tremor, Demolition and Earthquake (bought with Coins in the Arsenal) were Sabotage-only — in a duel they knock floors off your rival. <b>They now have a solo use too</b>, for the same charge: with an obstacle live, firing one <b>clears it and keeps the next floors obstacle-free</b> (Tremor 3 floors · Demolition 9 · Earthquake 15). With no obstacle live, firing one <b>shakes a trimmed tower top back to full width — once per run</b>. In solo the damage buttons stay visible but grey out when there is nothing to clear and the restore has been used.</p></details>
-            <details><summary>Blitz — how does it work?</summary><p>60 seconds on the clock. Every Perfect buys +2s. A total miss costs −5s instead of ending the run. Coins buy +5s mid-run (the +5s button in the side rail) when the clock is closing in. Obstacles appear from floor 15, same as Classic.</p></details><details><summary>Gauntlet — escalating target?</summary><p>Reach the target with <b>3 lives</b> (a total miss costs a life; Repair restores one for <span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> 25). The target starts at <b>30 floors</b> — <b>every clear raises the next target by +5</b> (35, 40, 45…) and the reward rises with it (+20% coins/gems/XP per step: 30 floors pays +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 20 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 3 · +40 XP, 35 pays +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 24 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 4 · +48 XP, and so on). A failed run keeps the current target — it never resets to 30. Your current target shows on the Gauntlet card and in the HUD.</p></details>
-            <details><summary><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> Coins</summary><p>Earned from Perfects (1 coin each, live) and finished runs (0.7 per floor + 1 per Perfect). A typical 20-floor run earns roughly <b>25–35 coins</b>. Buy Widen, Slow-Mo, Shield and damage, or exchange Gems for coins in Shop → Currency.</p></details>
+            <details><summary>Blitz — how does it work?</summary><p>60 seconds on the clock. Every Perfect buys +2s. A total miss costs −5s instead of ending the run. 40 coins buy +5s mid-run (the +5s button in the side rail) when the clock is closing in. Obstacles appear from floor 15, same as Classic.</p></details><details><summary>Gauntlet — escalating target?</summary><p>Reach the target with <b>3 lives</b> (a total miss costs a life; Repair restores one for <span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> 25). The target starts at <b>30 floors</b> — <b>every clear raises the next target by +5</b> (35, 40, 45…) and the reward rises with it (+20% coins/gems/XP per step: 30 floors pays +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 20 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 3 · +40 XP, 35 pays +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 24 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 4 · +48 XP, and so on). A failed run keeps the current target — it never resets to 30. Your current target shows on the Gauntlet card and in the HUD. <b>From target 60, clears also pay Stars + Treats</b>: 60 → ★2 🦴2 · 65 → ★3 🦴3 · 70 → ★4 🦴4 · 75 → ★5 🦴5 · 80+ → ★6 🦴6, <b>doubled (×2) while the Season Pass is active</b>.</p></details>
+            <details><summary><span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> Coins</summary><p>Earned from Perfects (1 coin each, live) and finished runs (0.7 per floor + 1 per Perfect). A typical 20-floor run earns roughly <b>25–35 coins</b>. Prices: Widen 25 · Slow-Mo 25 · Shield 40 · Tremor 35 · Demolition 75 · Earthquake 130 · Blitz +5s 40 · Revive Token 900 coins. Exchange Gems for coins in Shop → Currency (1 gem → 40 coins).</p></details>
             <details><summary><svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> Gems</summary><p>Rare. 1 per 15 Perfects, +2 at 10 Perfects in a run and +4 at 20, +1 for a 20-floor run, plus Daily Tower and Gauntlet bonuses. Buy block skins, sky themes and ✦ Special Landmarks (cosmetic), the Power Core (real power), or spend them in the <b>Gem Exchange</b>.</p></details>
-            <details><summary><svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> Stars</summary><p>Builders only. Earn them by winning Sabotage duels (+3), League placement + promotion rewards (Lv 3+), or solo: <b>+1 per 25 floors in any mode</b>, +1 for clearing the Gauntlet, and +1 for a Daily Tower Clear tier or better (once a day). The Gem Exchange and simulated ads can add a few, capped per day. Recruit and star up Builders.</p></details>
-            <details><summary><span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> Treats</summary><p>Pets only — deliberately scarce. Earn them from <b>Daily Tower tier rewards</b> (best tier each day pays once: Played 1 · Clear 3 · Great 6 · Excellent 10), the Daily top-score bonus at Lv 3+ (+4 for topping your guild pool), Daily Challenges, and capped Gem Exchange / simulated ads. Regular runs pay <b>no</b> Treats. Call and evolve Helper pets with them.</p></details>
+            <details><summary><svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> Stars</summary><p>Builders only. Earn them by winning Sabotage duels (+3), League placement + promotion rewards (Lv 3+), or solo: <b>+1 per 25 floors in any mode</b>, +1 for clearing the Gauntlet, +1 for a Daily Tower Clear tier or better (once a day), the <b>Daily 40+ bonus</b> (★2 at 40+, +1 every +10 floors to ★6 at 80+, once a day on your best result), and <b>Gauntlet clears at target 60+</b> (★2 at 60, scaling to ★6 at 80+) — both <b>doubled with an active Season Pass</b>. The Gem Exchange and simulated ads can add a few, capped per day. Recruit and star up Builders.</p></details>
+            <details><summary><span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> Treats</summary><p>Pets only — deliberately scarce. Earn them from <b>Daily Tower tier rewards</b> (best tier each day pays once: Played 1 · Clear 3 · Great 6 · Excellent 10), the Daily top-score bonus at Lv 3+ (+4 for topping your guild pool), Daily Challenges, and capped Gem Exchange / simulated ads. Plus the <b>Daily 40+ bonus</b> (🦴2 at 40+, +1 every +10 floors to 🦴6 at 80+, once a day) and <b>Gauntlet clears at target 60+</b> (🦴2 at 60 to 🦴6 at 80+) — both <b>doubled with an active Season Pass</b>. Regular runs pay <b>no</b> Treats. Pet packs: ×1 is 4 Treats, <b>×10 is 32 Treats (Save 20% — 3.2 per pull)</b>, so saving for the ×10 is better value. Call and evolve Helper pets with them.</p></details>
             <details><summary><span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> Bricks</summary><p><b>Bricks unlock at Profile Level 2.</b> Before Lv 2, City Builder still plays and banks your buildings, but pays 0 Bricks and the City shop stays locked. From Lv 2: earn from floors built (City Builder pays best — 1 per 2 floors, +1 per 10 Perfects; other modes 1 per 8 floors; Classic pays none). Spend on skyline landmarks and Gauntlet Repair (25 bricks restores a life). Bricks are cosmetic only.</p></details>
             <details><summary>How do Builders &amp; Pets level?</summary><p>Duplicate copies from packs + their own currency. Costs climb steeply; maxing a Legendary takes 28 duplicates + 330 Stars/Treats. New rarities unlock at Profile Lv 3 (Rare), 5 (Epic), 8 (Legendary); unowned crew show as silhouettes until recruited.</p></details>
             <details><summary>Shapes vs Classic?</summary><p>Classic: rectangles only, predictable — an overhang is sliced off and the rest stands. Shapes: the incoming shape changes every drop and the pill at the top names it before you drop, and shapes are <b>never sliced</b> — a shape stays whole or it falls. The one rule for all of them: <b>its centre must finish over the block below</b>. <b>Triangles slide downhill</b>, away from the centre they missed, over about half a second while you watch: a small miss slides a little and holds where it stops (and the tower top moves with it — the next block must land on the support the triangle now offers, which is narrow); a big miss slides its centre past the edge and it goes off, run over. <b>Rollers roll</b> with the offset they landed with, spokes turning: centred they stay trapped, off-centre they roll and stop if their centre is still over the tower, and topple off if the roll carries it past the edge. <b>L-blocks</b> land on their long foot — if less than about half the foot is supported, or the foot's centre is past an edge, the block tips off; the support they offer the next block sits under that foot. Each shape also has its own speed and perfect bonus. Yes — the slide and the topple are the point of the mode; if a triangle isn't sliding, it landed centred.</p></details>
@@ -2843,20 +2931,20 @@
             <details><summary>Matchmaking?</summary><p>Multiplayer unlocks at <b>Profile Lv 3</b> — Sabotage duels use level-banded matchmaking, and the League starts then too. <b>Guilds are Coming Soon</b> (they need the live server); leaderboards live in <b>Challenges → Boards</b>. No real player in ~5s? A clearly labelled simulated bot at your level steps in.</p></details>
             <details><summary>League, Boards &amp; Guilds — what's live?</summary><p><b>🏆 League = you vs ~20 individual players</b>, and it <b>starts at Profile Level 3</b> — before Lv 3 you earn no league points and see no league UI. From Lv 3, earn league points from improving your best score in each mode, Daily Tower tiers (Played 2 · Clear 5 · Great 10 · Excellent 18, best tier each day) and Sabotage wins (+12, first 5 each week). Monday rollover: top 3 promote, bottom 3 demote (never below Bronze), placement rewards pay (1st <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 50 + <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 20 · 2nd–3rd <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 30 + <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 12 · 4th–10th <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 15 + <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 6 · 11th+ <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 5, × tier multiplier, + promotion bonus). Find it in <b>Challenges → Boards → League</b>.</p><p><b>Boards</b> also holds <b>Friends</b> (weekly best score, Monday rewards 1st <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 25 · 2nd <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 15 · 3rd <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10 · 4th–10th <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 5) and the <b>Daily</b> board. Rival players and friends are <b>simulated</b> (labelled in-game); your scores and payouts are real and saved on this device.</p><p><b>🏰 Guilds are Coming Soon</b> — Guild Tower, Guild Wars and guild chat need the live server, so they are not live yet and no guild rewards accrue. When guilds launch, Guild Wars will add league points too.</p></details>
             <details><summary>Profile levels?</summary><p>XP comes from runs (2 per floor + 3 per Perfect), Daily Tower finishes, Gauntlet clears and duel wins. Levelling is a climb: <b>Lv 2 needs 160 XP, Lv 3 needs 320 more (480 total)</b>, and each level after that needs more again — your profile popup always shows XP to the next level. Gates: <b>Lv 2</b> Bricks + City shop · <b>Lv 3</b> multiplayer + League + Rare crew · <b>Lv 5</b> Epic · <b>Lv 8</b> Legendary.</p></details>
-            <details><summary>Pack odds — what can drop?</summary><p>Builders (8): Scout Sam + Mason Mia (Common) · Concreter Flo + Rivet Rex (Rare) · Captain Comet + Nova Nia (Epic) · The Warden + Atlas (Legendary). Helpers/Pets (8): Pip the Sparrow + Coco the Dog (Common) · Nib the Mouse + Mochi the Cat (Rare) · Bolt the Fox Kit + Zip the Hummingbird (Epic) · Pebble the Turtle + Orion the Owl (Legendary). Only tiers unlocked at your Profile Level drop — Rare at Lv 3, Epic at Lv 5, Legendary at Lv 8. Rates: Common ~62% · Rare ~27% · Epic ~8.5% · Legendary ~2.5%. Legendary Pack (400 Stars / 350 Treats) unlocks at Profile Level 8 (one free preview of each before that) and opens 5 pulls in the reveal grid — every pull is Epic or Legendary, and at least one pull is a guaranteed Legendary, dealt into the final gold-highlighted slot.</p></details>
-            <details><summary>Daily Tower — what counts as clearing it / doing well?</summary><p><b>Floor tiers:</b> Clear = <b>20 floors</b> → +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 3, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 3, +40 XP. Great = <b>30</b> → +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 7, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 6, +80 XP. Excellent = <b>40+</b> → +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 14, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 10, +150 XP. Only your highest tier pays; 5+ floors still gets a small played reward (+<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 1, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 1, +30 XP). <b>Treats pay once a day</b> on your best tier — gems and XP pay every run. <b>Top-score bonus</b> (once a day, on top of the tier): before Lv 3, top <b>Friends / Global</b> for +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 5; from <b>Lv 3</b> the <b>Guild</b> pool joins — top it for +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10 · +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 4. Daily scores from friends/guild/global are simulated. The board is in <b>Challenges → Boards → Daily</b>.</p></details>
+            <details><summary>Pack odds — what can drop?</summary><p>Builders (8): Scout Sam + Mason Mia (Common) · Concreter Flo + Rivet Rex (Rare) · Captain Comet + Nova Nia (Epic) · The Warden + Atlas (Legendary). Helpers/Pets (8): Pip the Sparrow + Coco the Dog (Common) · Nib the Mouse + Mochi the Cat (Rare) · Bolt the Fox Kit + Zip the Hummingbird (Epic) · Pebble the Turtle + Orion the Owl (Legendary). Only tiers unlocked at your Profile Level drop — Rare at Lv 3, Epic at Lv 5, Legendary at Lv 8. Rates: Common ~62% · Rare ~27% · Epic ~8.5% · Legendary ~2.5%. Packs: Builder ×1 = 5 Stars, <b>×10 = 40 Stars (Save 20%, 4 per pull)</b>; Pet ×1 = 4 Treats, <b>×10 = 32 Treats (Save 20%, 3.2 per pull)</b> — waiting for the ×10 is better value. Legendary Pack (400 Stars / 350 Treats) unlocks at Profile Level 8 (one free preview of each before that) and opens 5 pulls in the reveal grid — every pull is Epic or Legendary, and at least one pull is a guaranteed Legendary, dealt into the final gold-highlighted slot.</p></details>
+            <details><summary>Daily Tower — what counts as clearing it / doing well?</summary><p><b>Floor tiers:</b> Clear = <b>20 floors</b> → +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 3, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 3, +40 XP. Great = <b>30</b> → +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 7, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 6, +80 XP. Excellent = <b>40+</b> → +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 14, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 10, +150 XP. Only your highest tier pays; 5+ floors still gets a small played reward (+<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 1, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 1, +30 XP). <b>Treats pay once a day</b> on your best tier — gems and XP pay every run. <b>40+ bonus:</b> reaching 40+ floors also pays <b>Stars + Treats once a day</b> on your best result — 40+ ★2 🦴2 · 50+ ★3 🦴3 · 60+ ★4 🦴4 · 70+ ★5 🦴5 · 80+ ★6 🦴6 (a later higher run pays the step-up difference), <b>doubled (×2) while the Season Pass is active</b>. <b>Top-score bonus</b> (once a day, on top of the tier): before Lv 3, top <b>Friends / Global</b> for +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 5; from <b>Lv 3</b> the <b>Guild</b> pool joins — top it for +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10 · +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 4. Daily scores from friends/guild/global are simulated. The board is in <b>Challenges → Boards → Daily</b>.</p></details>
             <details><summary>Builder &amp; Pet levels — what do I get?</summary><p>The Builders and Pets grids are kept simple on purpose: each card shows only the name + level at the top, the big art in the middle, an Equipped banner when that member is equipped, a red ! badge when an upgrade is ready, and a green copies bar at the bottom (e.g. 5/10). Tap any card to open its detail popup: a Stats box with the current level's stats and what the next level changes, an Equipped Effect section, an Owned Effect section listing the Level 2–5 milestones, and Equip / Upgrade buttons at the bottom showing the cost in icons + numbers (copies + Stars for Builders, copies + Treats for Pets). Tap outside the popup — or the “Tap to close” bar — to go back to the grid.</p></details>
             <details><summary>Classic vs City Builder?</summary><p>Classic: pure stacking — plain rectangles only, score only, speed rises, perfect combo. No buildings, no skyline kept, no Bricks (0 per run), clean minimal backdrop. City Builder: every block lands as a floor with lit windows and a real facade; a finished run of 3+ floors becomes a named permanent building in the skyline kept between runs (name, height and district shown on the game-over card and in Your City panel — each building name always belongs to the same district, and nothing pops up over the tower while you play); From Profile Lv 2, Bricks pay best here (1 per 2 floors, +1 per 10 perfects) to buy landmarks; before Lv 2 buildings still bank but pay 0 Bricks — and landmarks cost hundreds now, so the city is a long project.</p></details>
             <details><summary>Can I see more of my city as I play? Does it save?</summary><p><b>Yes — your city grows as you play.</b> Every finished City Builder run of 3+ floors adds a named building to your kept skyline. The whole skyline stands behind your tower in <b>every mode except Classic</b> (Classic stays clean on purpose), it fills the <b>Your City</b> panel, and the City shop's skyline preview shows it with any landmark glowing before you buy. Taller buildings unlock new districts — Downtown at 15 floors, Harbour at 25, Night City at 40 — and the backdrop itself changes as you climb a run: street level, then offices, then skyscrapers, then above the clouds. <b>Saving:</b> your city, currencies, crew, profile and best score are <b>saved on this device</b> as you play, so they survive a reload or closing the page. Saving <i>across</i> devices still needs accounts + a cloud save — that's the real app's Firebase step, not something this page can do on its own.</p></details>
-            <details><summary>Weather — sunshine, cloudy, rain, storms?</summary><p>The weather is <b>random</b>. It is re-rolled every 5–10 floors and shown on the small chip under your wallet (top-left): <b>☀ Sunshine</b> — clear sky, sun out, fewest clouds; <b>Cloudy</b> — grey sky, the sun fades and cloud cover thickens; <b>Rain</b> — darker sky and rain streaks; <b>Storm</b> — darkest sky, heavy rain and lightning flashes. The odds shift as you climb: low down it's mostly sunshine, but the higher you go the more likely cloudy, rain and storms become. <b>Clouds also build with altitude</b> — a few wisps near the street, more and more layers as you rise, drifting in front of the tower up high, and a sea of cloud under you at the very top. Weather is <b>not just a look</b>: <b>Rain pushes your sliding block sideways</b> as it travels, and <b>Storms push harder, in gusts</b> — follow the slant of the rain to see which way. The push <b>grows with your score</b>: a shower at floor 5 is a nudge, a storm at floor 50 is a real fight. Rain and storms also <b>close in around the tower</b>, so the higher you climb the murkier it gets and the harder the top is to read. Sunshine and Cloudy never push. The Wind obstacle is separate, and it always shows its own warning pill.</p></details>
+            <details><summary>Weather — sunshine, cloudy, rain, storms?</summary><p>The weather is <b>random</b>. It is re-rolled every 5–10 floors and shown on the small chip under your wallet (top-left): <b>☀ Sunshine</b> — clear sky, sun out, fewest clouds; <b>Cloudy</b> — grey sky, the sun fades and cloud cover thickens; <b>Rain</b> — darker sky and rain streaks; <b>Storm</b> — darkest sky, heavy rain and lightning flashes. The odds shift as you climb: low down it's mostly sunshine, but the higher you go the more likely cloudy, rain and storms become. <b>Clouds also build with altitude</b> — a few wisps near the street, more and more layers as you rise, drifting in front of the tower up high, and a sea of cloud under you at the very top. Weather is <b>not just a look</b>: <b>Rain pushes your sliding block sideways</b> as it travels, and <b>Storms push harder, in gusts</b> — follow the slant of the rain to see which way. The weather chip shows the push as a <b>percent of the block slide speed</b> (for example 12% push, storms 25% gust) with the direction — crew bonuses are percents too (perfect window +25%). The push <b>grows with your score</b>: a shower at floor 5 is a nudge, a storm at floor 50 is a real fight. Rain and storms also <b>close in around the tower</b>, so the higher you climb the murkier it gets and the harder the top is to read. Sunshine and Cloudy never push. The Wind obstacle is separate, and it always shows its own warning pill.</p></details>
             <details><summary>Sabotage opponent view?</summary><p>In Sabotage you see the opponent's tower LIVE in a small picture-in-picture panel (top-left): their sliding block, stacked floors with the overhang sliced off — exactly like yours — Perfect flashes, and floors lost when your Tremor / Demolition / Earthquake hits (their panel shakes first). Their tower only topples for a reason you can see: their block misses the tower completely, or damage takes their last floor. When it falls, the panel labels why — “Missed!”, “Toppled by Earthquake”, “Out of floors”. It is view-only — tapping it never drops your block. Use the “Opponent view: ON/OFF” toggle above it for a full-screen your-tower view.</p></details>
             <details><summary>Bricks — what do they buy?</summary><p>Bricks make your city look better — NO gameplay power. Bricks buy only: 19 landmarks grouped by district (Old Town, Downtown, Harbour, Night City — each appears as a distinct silhouette in your kept skyline and in-game backdrop), district plots, building visual upgrades (Taller Buildings, More Windows, Rooftop Gardens, Premium Facades — all visual only), and Gauntlet Repairs (<span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> 25, in-game). Bricks never change speed, perfect window, damage or coins.</p></details>
             <details><summary>Special landmarks — Gems only?</summary><p>Premium Gem versions of Bricks landmarks: Crystal Fountain (<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 360), Golden Clock Tower (450), Neon Harbour Crane (750), Golden Ferris Wheel (1,200), Diamond Lighthouse (1,800), Glass Skyscraper Spire (2,400). Labelled “Special — Gems only”, shinier and more detailed in the skyline, still cosmetic only. Normal landmarks stay Bricks-only; Specials stay Gems-only.</p></details>
             <details><summary>Currency — earning, exchange &amp; ads?</summary><p>Earning is deliberately slow so prices stay meaningful: a typical 20-floor run pays ~25–35 <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> and usually 0–1 <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span>. <b>Daily Reward</b> (Challenges → Daily): +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 40 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 6 · +<span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> 8 from Lv 2, once a day. <b>Gem Exchange</b> (Shop → Currency, tap then tap again to confirm): <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 1 → <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 40 · <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 1 → <span class="brick-ic" aria-hidden="true"></span><span class="sr-only">bricks</span> 15 (Lv 2+) · <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10 → <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 2 · <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10 → <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 2, with Stars/Treats capped at <svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10/day into each. <b>Simulated rewarded ads</b> (3/day, labelled simulated): pick ONE reward — +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 50, +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 10, +<span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 2 or +<svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 2, with Treats/Stars ads capped at 1/day each. Currency packs are SIMULATED IAP — no real payment in this prototype; Star/Treat packs are limited to one pack per currency per day.</p></details>
             <details><summary>Boss Tower — what's a boss floor?</summary><p>Every <b>10th floor</b> (10, 20, 30…) is a <b>boss floor</b>, and it is <b>significantly harder</b> than a normal floor: the block arrives <b>much faster</b> and <b>narrower</b>, a <b>strong wind</b> gusts against it (pushing for most of each gust cycle), the <b>perfect window shrinks to 60%</b>, and from the <b>floor-20 boss</b> a <b>sliding barrier</b> rides the tower top as well. <b>Every boss is harder than the one before</b> — speed, narrowness and wind strength all step up at 10, 20, 30… A <b>“👹 BOSS FLOOR — HARDER!”</b> warning shows before the boss block drops, in the banner and the HUD pill. It is hard, not impossible: <b>Widen</b> outspans the barrier, <b>Slow-Mo</b> lets you time the gusts, and <b>Shield</b> eats one boss hit. Each boss cleared pays a bonus at the end of the run — <b>+<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 15 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 3</b> for the first boss, <b>rising by +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 5 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 1 for each later boss</b>. The HUD pill counts your cleared boss floors and names the next one.</p></details>
             <details><summary>Practice · Zen — no fail?</summary><p>Zen never topples: miss completely, land in a no-build zone — the block simply comes back and you keep building. Obstacles still appear from floor 15 so you can practise them, and Shapes-style timing can be rehearsed without losing a run. Zen is practice, so its runs pay <b>no currency, no XP and no league score</b> — tap <b>✕ Exit Zen</b> in the top corner (or press Esc) whenever you're done and you'll land back on the menu.</p></details>
-            <details><summary>Daily Challenges?</summary><p>Three quick challenges every day in <b>Challenges → Daily</b>. When one is complete it shows a <b>Collect</b> button and a red <b>!</b> badge on the Challenges tile — tap Collect to bank the reward. Nothing pays silently. <b>Achievements</b> work the same way: meet the milestone, then Collect the gems.</p></details>
-            <details><summary>Achievements &amp; Seasons?</summary><p>Both live on the <b>Challenges tab</b> (Achievements and Season sub-tabs). <b>Achievements</b> are one-off milestones — first 50-floor tower, 100 Perfects all-time, first Legendary recruit, 10 Sabotage wins and more — each paying <b>gems</b> once you tap <b>Collect</b>. <b>Seasons</b> run 6 weeks with a theme (Season 1: Harbour Lights). Every run earns season points (floors + Perfects); tiers unlock rewards on a <b>free track</b> and a <b>paid track</b> (Season Pass; simulated purchase in this prototype), including the exclusive <b>Harbour Lights block skin</b> (free tier 5) and the <b>Season Beacon landmark</b> (paid tier 8), which stands in your Harbour skyline like the Bricks landmarks. <b>Harbour Lights and the Season Beacon are active only while the Season Pass is active</b> (current season running and paid track owned): if the pass lapses or the season ends, Harbour Lights locks and auto-unequips back to Limestone, and the Beacon goes dim in your city. Neither is deleted — both reactivate when a pass is active again, and currency rewards you already claimed stay yours.</p></details>
+            <details><summary>Daily Challenges?</summary><p>Three quick challenges every day in <b>Challenges → Daily</b>. When one is complete it shows a <b>Collect</b> button and a red <b>!</b> badge on the Challenges tile — tap Collect to bank the reward. Nothing pays silently. <b>Achievements</b> work the same way: meet the milestone, then Collect. Lifetime achievements never reset; Weekly ones rotate each Monday.</p></details>
+            <details><summary>Achievements &amp; Seasons?</summary><p>Both live on the <b>Challenges tab</b> (Achievements and Season sub-tabs). <b>Achievements come in two sets:</b> the 9 <b>Lifetime</b> milestones (first 50-floor tower, 100 Perfects all-time, first Legendary recruit, 10 Sabotage wins…) never reset, and 3 <b>Weekly</b> achievements rotate every <b>Monday</b> with the league rollover (e.g. stack 300 floors, land 40 Perfects, win 3 duels) paying gems + small Stars/Treats. Both wait for your <b>Collect</b> tap — nothing pays silently.</p><p><b>Seasons</b> run 6 weeks with a theme (Season 1: Harbour Lights). The Season screen is a reward <b>track</b>: <b>FREE</b> rewards on the left, <b>👑 SEASON PASS</b> rewards on the right, tier numbers down the centre spine — tap a glowing cell to claim it, ✓ means claimed, 🔒 means locked. Switch to <b>QUESTS</b> at the bottom: 3 <b>Daily Quests</b> (refresh daily, one free reroll a day, then simulated-ad rerolls) and 3 <b>Seasonal Quests</b> for the whole season. <b>Season points come mainly from quests</b> (~40 pts per daily quest, so a tier takes roughly two days of full daily completion early on) plus a small trickle from play — tiers are 200 · 500 · 900 · 1,400 · 2,000 · 2,800 · 3,800 · 5,000 pts. Rewards include the exclusive <b>Harbour Lights block skin</b> (free tier 5) and the <b>Season Beacon landmark</b> (pass tier 8). <b>Harbour Lights and the Season Beacon are active only while the Season Pass is active</b>; an active pass also <b>doubles the Daily 40+ and Gauntlet 60+ Stars/Treats bonuses</b>. Currency rewards you already claimed stay yours.</p></details>
             <details><summary>Friends — challenge, gifts, visiting?</summary><p>In <b>Challenges → Boards → Friends</b> you can <b>challenge a friend</b> (“Beat my 42 in Daily Tower” — copy the text and send it anywhere), <b>gift</b> a friend a revive or <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 50 for 50 of your coins (simulated delivery), and <b>visit a friend's city</b>. Friend scores and cities are simulated in this prototype; real friends need accounts.</p></details>
             <details><summary>Share card?</summary><p>After a run, tap <b>📸 Share card</b> on the game-over card: it draws your tower, your city skyline and landmarks, your score and a “Beat my …!” line onto a portrait card. <b>Download the PNG</b> for TikTok / Instagram, or <b>copy the text</b> for a group chat.</p></details>
           </div>
@@ -2865,8 +2953,8 @@
       </div>
 
       <!-- Builders — dedicated collection screen, opened from the hub nav.
-           NOT a shop tabpanel: pedestal showcase at the top, the simple
-           grid, then the pack buttons at the bottom (Timeline Up! order). -->
+           NOT a shop tabpanel: pack buttons FIRST under the header (no
+           scrolling to buy), then the showcase and the grid. -->
       <div class="overlay collection-overlay" id="buildersOverlay" hidden>
         <div class="card collection-card">
           <nav class="hub-nav" aria-label="Explore">
@@ -2883,26 +2971,25 @@
             <button class="coll-x" id="buildersCloseBtn" type="button" aria-label="Close Builders">✕</button>
           </div>
           <div class="shop-sec crew-sec" id="builderShop">
+            <div class="crew-pulls top-packs">
+              <button class="pull-btn" type="button" id="pullBuilderLegendaryBtn" style="background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#92400e"><span class="pb-main">Legendary Pack · <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#92400e"/></svg> 400</span><span class="pb-sub">5 pulls · Legendary guaranteed</span></button>
+              <button class="pull-btn" type="button" id="previewBuilderLegendaryBtn" hidden style="background:linear-gradient(180deg,#e0f2fe,#bae6fd);border-color:#0369a1">👁 Preview Legendary Pack — free once</button>
+              <button class="pull-btn pack-x10" type="button" id="pullBuilder10Btn"><span class="pb-main">Pack ×10 · <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 40 <span class="save-chip">Save 20%</span></span><span class="pb-sub">4 Stars per pull (×1 is 5)</span></button>
+              <button class="pull-btn" type="button" id="pullBuilderBtn"><span class="pb-main">Pack ×1 · <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 5</span><span class="pb-sub">5 Stars per pull</span></button>
+            </div>
+            <p class="crew-note" style="font-weight:700;color:var(--ink)"></p>
+            
+            <p class="pack-odds" style="font-size:0.82rem">Pack odds <button class="faq-q" type="button" data-faq-open aria-label="Builder pack odds — open FAQ">?</button></p>
             <div class="showcase" id="builderShowcase" aria-label="Top Builders showcase"></div>
             <h4>Your Builders</h4>
             <div class="crew-grid" id="builderGrid"></div>
-            <div class="crew-pulls">
-              <button class="pull-btn" type="button" id="pullBuilderLegendaryBtn" style="background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#92400e"><span class="pb-main">Legendary Pack · <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#92400e"/></svg> 400</span><span class="pb-sub">5 pulls · Legendary guaranteed</span></button>
-              <button class="pull-btn" type="button" id="previewBuilderLegendaryBtn" hidden style="background:linear-gradient(180deg,#e0f2fe,#bae6fd);border-color:#0369a1">👁 Preview Legendary Pack — free once</button>
-              <button class="pull-btn pack-x10" type="button" id="pullBuilder10Btn"><span class="pb-main">Pack ×10 · <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 50</span></button>
-              <button class="pull-btn" type="button" id="pullBuilderBtn"><span class="pb-main">Pack ×1 · <svg class="star-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z" fill="#d99a16"/></svg><span class="sr-only">Stars</span> 5</span></button>
-            </div>
-            
-            <p class="crew-note" style="font-weight:700;color:var(--ink)"></p>
-            <p class="pack-odds" style="font-size:0.82rem">Pack odds <button class="faq-q" type="button" data-faq-open aria-label="Builder pack odds — open FAQ">?</button></p>
-            
           </div>
         </div>
       </div>
 
       <!-- Pets — dedicated collection screen, opened from the hub nav.
-           NOT a shop tabpanel: pedestal showcase at the top, the simple
-           grid, then the pack buttons at the bottom (Timeline Up! order). -->
+           NOT a shop tabpanel: pack buttons FIRST under the header (no
+           scrolling to buy), then the showcase and the grid. -->
       <div class="overlay collection-overlay" id="petsOverlay" hidden>
         <div class="card collection-card">
           <nav class="hub-nav" aria-label="Explore">
@@ -2919,19 +3006,18 @@
             <button class="coll-x" id="petsCloseBtn" type="button" aria-label="Close Pets">✕</button>
           </div>
           <div class="shop-sec crew-sec" id="helperShop">
+            <div class="crew-pulls top-packs">
+              <button class="pull-btn" type="button" id="pullPetLegendaryBtn" style="background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#92400e"><span class="pb-main">Legendary Pack · <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 350</span><span class="pb-sub">5 pulls · Legendary guaranteed</span></button>
+              <button class="pull-btn" type="button" id="previewPetLegendaryBtn" hidden style="background:linear-gradient(180deg,#e0f2fe,#bae6fd);border-color:#0369a1">👁 Preview Legendary Pack — free once</button>
+              <button class="pull-btn pack-x10" type="button" id="pullPet10Btn"><span class="pb-main">Pack ×10 · <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 32 <span class="save-chip">Save 20%</span></span><span class="pb-sub">3.2 Treats per pull (×1 is 4)</span></button>
+              <button class="pull-btn" type="button" id="pullPetBtn"><span class="pb-main">Pack ×1 · <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 4</span><span class="pb-sub">4 Treats per pull</span></button>
+            </div>
+            <p class="crew-note" style="font-weight:700;color:var(--ink)"></p>
+            
+            <p class="pack-odds" style="font-size:0.82rem">Pack odds <button class="faq-q" type="button" data-faq-open aria-label="Helper pack odds — open FAQ">?</button></p>
             <div class="showcase" id="petShowcase" aria-label="Top Pets showcase"></div>
             <h4>Your Pets</h4>
             <div class="crew-grid" id="petGrid"></div>
-            <div class="crew-pulls">
-              <button class="pull-btn" type="button" id="pullPetLegendaryBtn" style="background:linear-gradient(180deg,#fbbf24,#f59e0b);border-color:#92400e"><span class="pb-main">Legendary Pack · <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 350</span><span class="pb-sub">5 pulls · Legendary guaranteed</span></button>
-              <button class="pull-btn" type="button" id="previewPetLegendaryBtn" hidden style="background:linear-gradient(180deg,#e0f2fe,#bae6fd);border-color:#0369a1">👁 Preview Legendary Pack — free once</button>
-              <button class="pull-btn pack-x10" type="button" id="pullPet10Btn"><span class="pb-main">Pack ×10 · <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 40</span></button>
-              <button class="pull-btn" type="button" id="pullPetBtn"><span class="pb-main">Pack ×1 · <span class="treat-ic" aria-hidden="true"></span><span class="sr-only">Treats</span> 4</span></button>
-            </div>
-            
-            <p class="crew-note" style="font-weight:700;color:var(--ink)"></p>
-            <p class="pack-odds" style="font-size:0.82rem">Pack odds <button class="faq-q" type="button" data-faq-open aria-label="Helper pack odds — open FAQ">?</button></p>
-            
           </div>
         </div>
       </div>
@@ -3103,7 +3189,7 @@
         <button class="pu-btn dmg" id="puTremor" type="button" aria-label="Tremor — Sabotage: knock 1 floor off your rival. Solo: clear an obstacle, or restore the tower top to full width once per run" title="Tremor (4) — Sabotage: −1 rival floor · Solo: clear obstacle (+3 clear floors) or restore top to full width (once per run)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15l4-5 3 4 4-7 3 5 2-3 4 6"/></svg><span class="pu-label">Tremor</span><span class="cnt" id="puTremorCnt">1</span></button>
         <button class="pu-btn dmg" id="puDemo" type="button" aria-label="Demolition — Sabotage: knock 3 floors off your rival. Solo: clear an obstacle, or restore the tower top to full width once per run" title="Demolition (5) — Sabotage: −3 rival floors · Solo: clear obstacle (+9 clear floors) or restore top to full width (once per run)"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.7 5.6L19 5l-2.4 5.2 5.4.9-5 2.4 3.7 4.2-5.7-1.3L13.8 22 12 16.4 10.2 22 9 16.4l-5.7 1.3L7 13.5 2 11.1l5.4-.9L5 5l5.3 2.6z"/></svg><span class="pu-label">Demo</span><span class="cnt" id="puDemoCnt">0</span></button>
         <button class="pu-btn dmg" id="puQuake" type="button" aria-label="Earthquake — Sabotage: knock 5 floors off your rival. Solo: clear an obstacle, or restore the tower top to full width once per run" title="Earthquake (6) — Sabotage: −5 rival floors · Solo: clear obstacle (+15 clear floors) or restore top to full width (once per run)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M2 8c2.5 0 2.5 2.5 5 2.5S9.5 8 12 8s2.5 2.5 5 2.5S19.5 8 22 8M2 15c2.5 0 2.5 2.5 5 2.5S9.5 15 12 15s2.5 2.5 5 2.5 2.5-2.5 5-2.5"/></svg><span class="pu-label">Quake</span><span class="cnt" id="puQuakeCnt">0</span></button>
-        <button class="pu-btn time" id="puTime" type="button" aria-label="Add 5 seconds for 25 coins" title="Blitz only: spend 25 coins for +5 seconds (7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.8V13l2.2 1.6M9.5 3h5M18.5 5.5l1.8-1.8"/></svg><span class="pu-label">+5s</span></button>
+        <button class="pu-btn time" id="puTime" type="button" aria-label="Add 5 seconds for 40 coins" title="Blitz only: spend 40 coins for +5 seconds (7)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.8V13l2.2 1.6M9.5 3h5M18.5 5.5l1.8-1.8"/></svg><span class="pu-label">+5s</span></button>
         <button class="pu-btn repair" id="puRepair" type="button" aria-label="Repair — restore a life for 25 bricks" title="Gauntlet only: spend 25 bricks to restore a life (8)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6.5a4.2 4.2 0 0 1 5.6-4L17.7 5l1.4 1.4 2.4-2.4a4.2 4.2 0 0 1-5.4 5.6L8 17.7A2.1 2.1 0 0 1 5 14.7l8.1-8.2z" transform="translate(-1.5 1.5) scale(0.92)"/></svg><span class="pu-label">Repair</span></button>
       </div>
 
@@ -3342,7 +3428,7 @@
         coop:     { name: "Co-op · Online", btn: "Play online", desc: "<b>Co-op · Online.</b> 2 players, different phones — one shared tower, alternate drops via a room code." },
         sabotage: { name: "Sabotage · 1v1", btn: "Start the duel", desc: "<b>Sabotage.</b> Race to 25. Perfects hurt them." },
         shapes:   { name: "Shapes", btn: "Start shapes", desc: "<b>Shapes.</b> ▲ slides · ● rolls · ⌐ land long side." },
-        daily:    { name: "Daily Tower", btn: "Play today's tower", desc: "<b>Daily Tower</b> · Clear 20 · Great 30 · Excellent 40+" },
+        daily:    { name: "Daily Tower", btn: "Play today's tower", desc: "<b>Daily Tower</b> · Clear 20 · Great 30 · Excellent 40+ · 40+ pays Stars + Treats daily (more every +10 floors)" },
         blitz:    { name: "Blitz Rush", btn: "Start the rush", desc: "<b>Blitz.</b> 60 seconds. Perfects add time." },
         gauntlet: { name: "Gauntlet", btn: "Run the gauntlet", desc: "<b>Gauntlet.</b> Reach the target with 3 lives. Clear it and the next target rises +5." },
         boss:     { name: "Boss Tower", btn: "Face the boss floors", desc: "<b>Boss Tower</b> · boss floor every 10 · harder each time" },
@@ -3404,13 +3490,13 @@
          existing trial save becomes a true new-player save. */
       var coins = 100;
       var charges = { widen: 1, slow: 1, shield: 1 };
-      var COSTS = { widen: 15, slow: 15, shield: 25 };
+      var COSTS = { widen: 25, slow: 25, shield: 40 };
       /* damage arsenal — bought with coins, fired in Sabotage */
       var dmgCharges = { tremor: 1, demo: 0, quake: 0 };
       var DMG = {
-        tremor: { cost: 20, floors: 1, name: "TREMOR", label: "Tremor" },
-        demo:   { cost: 45, floors: 3, name: "DEMOLITION", label: "Demolition" },
-        quake:  { cost: 80, floors: 5, name: "EARTHQUAKE", label: "Earthquake" }
+        tremor: { cost: 35, floors: 1, name: "TREMOR", label: "Tremor" },
+        demo:   { cost: 75, floors: 3, name: "DEMOLITION", label: "Demolition" },
+        quake:  { cost: 130, floors: 5, name: "EARTHQUAKE", label: "Earthquake" }
       };
       var coinsFromPerfects = 0;
       /* v4 currencies: gems (rare, cosmetics) + bricks (building) */
@@ -3442,6 +3528,8 @@
       var BANNER_NAMES = { bronze: "Bronze Guild Banner", silver: "Silver Guild Banner", gold: "Gold Guild Banner", diamond: "Diamond War Banner" };
       var adWatchesLeft = 3, dailyClaimed = false, economyMsg = "";
       var dailyTierRun = null;
+      var dailyHighPaid = {}; /* dateKey -> {stars,treats} 40+ bonus already paid today (step-up) */
+      var dailyHighRun = null; /* this run's 40+ bonus actually paid */
       var dailyTopRun = null; /* this run's Daily top-score bonus: {pool, gems, treats} actually paid (0s if already collected today) */
       var DAILY_TIERS = [{ at: 20, label: "Clear" }, { at: 30, label: "Great" }, { at: 40, label: "Excellent" }];
       /* sabotage live opponent view */
@@ -3470,7 +3558,20 @@
       function gauntletReward(target) {
         var tier = Math.max(0, Math.round((target - 30) / 5));
         var mult = Math.pow(1.2, tier);
-        return { tier: tier, coins: Math.round(20 * mult), gems: Math.max(3, Math.round(3 * mult)), xp: Math.round(40 * mult) };
+        /* 60+ clears also pay Stars + Treats, scaling every +5 target:
+           60→2+2 · 65→3+3 · 70→4+4 · 75→5+5 · 80+→6+6.
+           An active Season Pass doubles them. */
+        var base = target >= 80 ? 6 : target >= 75 ? 5 : target >= 70 ? 4 : target >= 65 ? 3 : target >= 60 ? 2 : 0;
+        var dbl = (typeof season !== "undefined" && season && typeof seasonPassActive === "function" && seasonPassActive()) ? 2 : 1;
+        return { tier: tier, coins: Math.round(20 * mult), gems: Math.max(3, Math.round(3 * mult)), xp: Math.round(40 * mult), stars: base * dbl, treats: base * dbl, starTreatBase: base, starTreatMult: dbl };
+      }
+      /* Daily Tower 40+ bonus: Stars + Treats once a day on your best
+         result, stepping up as you go higher (40→2+2 · 50→3+3 ·
+         60→4+4 · 70→5+5 · 80+→6+6); Season Pass active doubles it. */
+      function dailyHighReward(score) {
+        var base = score >= 80 ? 6 : score >= 70 ? 5 : score >= 60 ? 4 : score >= 50 ? 3 : score >= 40 ? 2 : 0;
+        var dbl = (typeof season !== "undefined" && season && typeof seasonPassActive === "function" && seasonPassActive()) ? 2 : 1;
+        return { base: base, mult: dbl, stars: base * dbl, treats: base * dbl };
       }
       var slowLeft = 0;        /* blocks remaining at half speed */
       var shieldArmed = false;
@@ -3524,7 +3625,11 @@
         if (ic) ic.innerHTML = WEATHERS[weather].icon;
         if (vl) {
           var push = weatherPushNow();
-          vl.textContent = WEATHERS[weather].label + (push > 0 ? " · pushes " + (weatherDir < 0 ? "◀" : "▶") + " " + push + "px/s" : "");
+          /* push shown as a % of the current block slide speed — the
+             same truth, in units a player can feel */
+          var slide = (moving && moving.speed) ? moving.speed : BASE_SPEED;
+          var pushPct = push > 0 ? Math.max(1, Math.round(push / slide * 100)) : 0;
+          vl.textContent = WEATHERS[weather].label + (push > 0 ? " · " + (weather === "storm" ? "⛈" : "💨") + " " + (weatherDir < 0 ? "◀" : "▶") + " " + pushPct + "% " + (weather === "storm" ? "gust" : "push") : "");
         }
       }
       function pickWeather() {
@@ -4066,7 +4171,7 @@
         var zenExit = document.getElementById("zenExitBtn");
         if (zenExit) zenExit.classList.toggle("show", mode === "zen" && state === "playing");
         puTimeBtn.style.display = mode === "blitz" ? "" : "none";
-        puTimeBtn.disabled = coins < 25 || state !== "playing" || mode !== "blitz";
+        puTimeBtn.disabled = coins < 40 || state !== "playing" || mode !== "blitz";
         puRepairBtn.style.display = mode === "gauntlet" ? "" : "none";
         puRepairBtn.disabled = bricks < 25 || state !== "playing" || mode !== "gauntlet" || gauntletLives >= 5;
         scoreLbl.textContent = mode === "city" ? "Floors" : (mode === "sabotage" ? "Your floors" : "Score");
@@ -4313,7 +4418,7 @@
            run are reported on the game-over card and the City screen. */
         if (cp) cp.hidden = true;
         if (cb) cb.hidden = !(mode === "classic" && inGame);
-        if (dp) { dp.hidden = !(mode === "daily" && inGame); if (!dp.hidden) { var nxt = DAILY_TIERS.filter(function (t) { return score < t.at; })[0]; var done = DAILY_TIERS.filter(function (t) { return score >= t.at; }).pop(); var fb2 = dailyFriends(), fB2 = Math.max.apply(null, fb2.map(function (f) { return f.sc; })); var gb2 = profileLevel >= MP_UNLOCK ? dailyGuild() : [], gB2 = gb2.length ? Math.max.apply(null, gb2.map(function (f) { return f.sc; })) : 0; document.getElementById("dailyPanelName").textContent = nxt ? ("Daily Tower — " + score + "/" + nxt.at + " to " + nxt.label + (done ? " · ✓ " + done.label + " reached" : "")) : "Daily Tower — ✓ EXCELLENT (40+)!"; document.getElementById("dailyPanelSub").innerHTML = "Clear 20 (+" + curAmt("gem", 3) + ") · Great 30 (+" + curAmt("gem", 7) + ") · Excellent 40+ (+" + curAmt("gem", 14) + ") · Friends' best: " + fB2 + (gb2.length ? " · Guild best: " + gB2 : ""); } }
+        if (dp) { dp.hidden = !(mode === "daily" && inGame); if (!dp.hidden) { var nxt = DAILY_TIERS.filter(function (t) { return score < t.at; })[0]; var done = DAILY_TIERS.filter(function (t) { return score >= t.at; }).pop(); var fb2 = dailyFriends(), fB2 = Math.max.apply(null, fb2.map(function (f) { return f.sc; })); var gb2 = profileLevel >= MP_UNLOCK ? dailyGuild() : [], gB2 = gb2.length ? Math.max.apply(null, gb2.map(function (f) { return f.sc; })) : 0; document.getElementById("dailyPanelName").textContent = nxt ? ("Daily Tower — " + score + "/" + nxt.at + " to " + nxt.label + (done ? " · ✓ " + done.label + " reached" : "")) : "Daily Tower — ✓ EXCELLENT (40+)!"; document.getElementById("dailyPanelSub").innerHTML = "Clear 20 (+" + curAmt("gem", 3) + ") · Great 30 (+" + curAmt("gem", 7) + ") · Excellent 40+ (+" + curAmt("gem", 14) + ")<br>40+ bonus: +" + curAmt("star", dailyHighReward(Math.max(score, 40)).stars) + " · +" + curAmt("treat", dailyHighReward(Math.max(score, 40)).treats) + (seasonPassActive() ? " (×2 Season Pass)" : "") + " · grows every +10 · Friends' best: " + fB2; } }
       }
       /* Currency is shown as icon + number everywhere — never spelled out
          in sentences on main screens (what each currency does lives in
@@ -4416,7 +4521,68 @@
       }
       function creditNote(amt, icon, source) {
         var kind = { Coins: "coin", Gems: "gem", Bricks: "brick", Stars: "star", Treats: "treat" }[icon] || icon;
-        if (amt > 0) creditNotes.push("+" + curAmt(kind, amt) + " — <span class=\"wt-src\">" + source + "</span>");
+        if (amt > 0) {
+          var lbl = kind === "star" ? " Stars" : kind === "treat" ? " Treats" : "";
+          creditNotes.push((lbl ? "<b>" : "") + "+" + curAmt(kind, amt) + lbl + (lbl ? "</b>" : "") + " — <span class=\"wt-src\">" + source + "</span>");
+          if (kind === "star" || kind === "treat") announceCurrency(kind, amt, source);
+        }
+      }
+      /* Stars/Treats collection, made obvious: icons fly to the wallet,
+         the wallet segment pulses and counts up. In-run earns queue to
+         run end so the animation never covers the tower mid-drop. */
+      var flyQueue = [];
+      function announceCurrency(kind, amt, source) {
+        if (!amt || amt <= 0) return;
+        if (typeof state !== "undefined" && state === "playing") { flyQueue.push({ kind: kind, amt: amt, source: source }); return; }
+        flyCurrency(kind, amt);
+      }
+      function flushFlyQueue() {
+        var q = flyQueue; flyQueue = [];
+        q.forEach(function (f, i) { setTimeout(function () { flyCurrency(f.kind, f.amt); }, i * 350); });
+      }
+      function walletSegEl(kind) {
+        var mw = document.querySelector('#menuWallet .mw-seg[data-cur="' + (kind === "star" ? "stars" : "treats") + '"]');
+        if (mw && document.getElementById("menuWallet").classList.contains("show")) return mw;
+        var val = document.getElementById(kind === "star" ? "starVal" : "treatVal");
+        return val ? val.closest(".wseg") : mw;
+      }
+      function flyCurrency(kind, amt) {
+        var layer = document.getElementById("flyLayer");
+        var seg = walletSegEl(kind);
+        if (!layer || !seg) return;
+        var bal = kind === "star" ? starBal() : treatBal();
+        var fromVal = Math.max(0, bal - amt);
+        function pulseAndCount() {
+          seg.classList.remove("wallet-pulse"); void seg.offsetWidth; seg.classList.add("wallet-pulse");
+          var ids = kind === "star" ? ["mStarVal", "starVal"] : ["mTreatVal", "treatVal"];
+          var t0 = performance.now(), dur = 650;
+          (function tick(now) {
+            var p = Math.min(1, (now - t0) / dur);
+            var v = Math.round(fromVal + (bal - fromVal) * p);
+            ids.forEach(function (id) { var el = document.getElementById(id); if (el) el.textContent = String(v); });
+            if (p < 1) requestAnimationFrame(tick); else updateHUD();
+          })(t0);
+        }
+        if (reducedMotion || !layer.animate) { pulseAndCount(); return; }
+        var sr = seg.getBoundingClientRect(), lr = layer.getBoundingClientRect();
+        var tx = sr.left + sr.width / 2 - lr.left, ty = sr.top + sr.height / 2 - lr.top;
+        var n = Math.min(amt, 6), done = 0;
+        for (var i = 0; i < n; i++) {
+          (function (i) {
+            var el = document.createElement("span");
+            el.className = "fly-ic";
+            el.innerHTML = curIcon(kind);
+            var sx = lr.width * (0.38 + Math.random() * 0.24), sy = lr.height * 0.52;
+            el.style.left = sx + "px"; el.style.top = sy + "px";
+            layer.appendChild(el);
+            var anim = el.animate([
+              { transform: "translate(-50%,-50%) scale(.6)", opacity: 0 },
+              { transform: "translate(-50%,-50%) scale(1.25)", opacity: 1, offset: 0.22 },
+              { transform: "translate(" + (tx - sx) + "px," + (ty - sy) + "px) scale(.55)", opacity: 1 }
+            ], { duration: 950, delay: i * 110, easing: "cubic-bezier(.3,.7,.3,1)", fill: "forwards" });
+            anim.onfinish = function () { el.remove(); if (++done === n) pulseAndCount(); };
+          })(i);
+        }
       }
       var duelWon = false;
       /* Guild milestone BASELINE: the mates start the week on 384 pts,
@@ -4512,6 +4678,7 @@
       var abilityCd = 0, lastCdShown = -1;
       var nibSavesLeft = 0, petHop = 0;
       var PULL_COST = { builder: 5, pet: 4 };
+      var PULL10_COST = { builder: 40, pet: 32 }; /* x10 bulk: Save 20% vs ten singles — waiting is better value */
       var crewMsg = "";
       var currentBot = null, matchTimer = null, matchReady = false;
       var BOT_NAMES = ["Em", "Jack", "Madeleine", "Hayden", "Riley", "Sasha", "Tommo", "Priya"];
@@ -4533,44 +4700,44 @@
       }
       function crewFx(id) {
         var l = crewLvl(id);
-        if (id === "scout") return "<b>Steady Eye (passive):</b> perfect window <b>+" + (2 * l) + "px</b> wider — small, honest help. <b>True Aim (active):</b> next 3 blocks glide at half speed.";
+        if (id === "scout") return "<b>Steady Eye (passive):</b> perfect window <b>+" + (25 * l) + "%</b> wider — small, honest help. <b>True Aim (active):</b> next 3 blocks glide at half speed.";
         if (id === "flo") return "<b>Salvage (passive):</b> every cut gives back <b>" + (6 * l) + "%</b> of the sliced piece. <b>Wide Pour (active):</b> the next block pours at <b>full width</b> — drop it centred over a no-build zone and it bridges the zone whole; also shrugs off wind (wide blocks slide slower and a wide Perfect pays half bonus).";
         if (id === "comet") return "<b>Star Streak (passive):</b> perfects pay <b>+" + curAmt("coin", Math.ceil(l / 2)) + " bonus</b>. <b>Meteor Guard (active):</b> a free Shield, armed instantly.";
         if (id === "warden") return "<b>Iron Nerves (passive):</b> sabotage wind pushes you <b>" + (12 * l) + "% less</b>. <b>Counter-Quake (active, duels):</b> knock <b>" + (1 + Math.floor(l / 2)) + " floors</b> off the rival.";
         if (id === "pip") return "<b>Coin Sniffer:</b> every 5th perfect, Pip finds <b>+" + curAmt("coin", l) + "</b> — a starter's small boost.";
         if (id === "nib") return "<b>Tiny Saver:</b> turns a total miss into a skinny landing, <b>" + (1 + Math.floor((l - 1) / 2)) + "× per run</b>.";
         if (id === "bolt") return "<b>Second Wind:</b> every 12 floors — <b>+2s in Blitz</b>, and your next <b>" + Math.ceil(l / 2) + "</b> block(s) glide in slow.";
-        if (id === "pebble") return "<b>Slow &amp; Steady:</b> every block moves <b>" + (2.5 * l).toFixed(1) + "% slower</b>" + (l >= 3 ? ", and perfect window <b>+2px</b>" : "") + ".";
+        if (id === "pebble") return "<b>Slow &amp; Steady:</b> every block moves <b>" + (2.5 * l).toFixed(1) + "% slower</b>" + (l >= 3 ? ", and perfect window <b>+25%</b>" : "") + ".";
         if (id === "mia") return "<b>Tidy Site (passive):</b> run-end bonus <b>+" + curAmt("coin", l) + " per 5 floors</b>. <b>Set Square (active):</b> snap the moving block dead-centre over the tower.";
-        if (id === "rex") return "<b>Reinforced (passive):</b> perfects regrow the block by an extra <b>+" + l + "px</b>. <b>Rivet Lock (active):</b> widen the moving block by <b>" + (10 + 5 * l) + "px</b> and slow it.";
+        if (id === "rex") return "<b>Reinforced (passive):</b> perfects regrow the block <b>+" + Math.round(l / 6 * 100) + "%</b> more than usual. <b>Rivet Lock (active):</b> widen the moving block by about <b>" + Math.round((10 + 5 * l) / 2.4) + "%</b> of full width and slow it.";
         if (id === "nova") return "<b>Starlight (passive):</b> <b>+" + (5 * l) + "% XP</b> and perfects have a <b>" + (2 * l) + "%</b> chance to find " + curAmt("gem", 1) + ". <b>Nova Burst (active):</b> arm a Shield and slow the next 5 blocks.";
-        if (id === "atlas") return "<b>Titan Grip (passive):</b> blocks move <b>" + (3 * l) + "% slower</b>, perfect window <b>+" + Math.floor(1.5 * l) + "px</b>. <b>Titan Drop (active):</b> drop the moving block as an instant Perfect.";
+        if (id === "atlas") return "<b>Titan Grip (passive):</b> blocks move <b>" + (3 * l) + "% slower</b>, perfect window <b>+" + Math.round(Math.floor(1.5 * l) / 8 * 100) + "%</b>. <b>Titan Drop (active):</b> drop the moving block as an instant Perfect.";
         if (id === "coco") return "<b>Fetch:</b> every 8th perfect, Coco fetches <b>+" + curAmt("brick", l) + "</b> for your city.";
         if (id === "mochi") return "<b>Lucky Paws:</b> Daily Tower tier rewards pay <b>+" + curAmt("treat", Math.ceil(l / 2)) + " bonus</b> while Mochi is your Helper — collected once a day, when you set a new best tier.";
         if (id === "zip") return "<b>Flutter:</b> blocks move <b>" + (1.5 * l).toFixed(1) + "% slower</b> and every 6th perfect pays <b>+" + curAmt("coin", Math.ceil(l / 2)) + " bonus</b>.";
-        return "<b>Night Vision:</b> perfect window <b>+" + (2 * l) + "px</b> and perfects have a <b>" + (2 * l) + "%</b> chance to find " + curAmt("gem", 1) + " — a Legendary eye for detail.";
+        return "<b>Night Vision:</b> perfect window <b>+" + (25 * l) + "%</b> and perfects have a <b>" + (2 * l) + "%</b> chance to find " + curAmt("gem", 1) + " — a Legendary eye for detail.";
       }
       /* Per-stat rows for the detail view: current value at a level, so
          "what does levelling do?" is answered with numbers, not prose. */
       function crewStatRows(id, lv) {
         function r(label, vals) { return { label: label, vals: vals }; }
         var A = [1,2,3,4,5];
-        if (id === "scout") return [r("Perfect window bonus", A.map(function(x){return "+"+(2*x)+"px";})), r("True Aim — slow blocks", [3,3,4,4,5].map(function(x){return x+" blocks";})), r("True Aim cooldown", A.map(function(x){return (32-2*x)+"s";}))];
+        if (id === "scout") return [r("Perfect window bonus", A.map(function(x){return "+"+(25*x)+"%";})), r("True Aim — slow blocks", [3,3,4,4,5].map(function(x){return x+" blocks";})), r("True Aim cooldown", A.map(function(x){return (32-2*x)+"s";}))];
         if (id === "flo") return [r("Salvage — cut piece returned", A.map(function(x){return (6*x)+"%";})), r("Wide Pour — width restored", A.map(function(){return "100%";})), r("Wide Pour cooldown", A.map(function(x){return (37-2*x)+"s";}))];
         if (id === "comet") return [r("Bonus coins per Perfect", A.map(function(x){return "+"+Math.ceil(x/2);})), r("Meteor Guard cooldown", A.map(function(x){return (42-2*x)+"s";}))];
         if (id === "warden") return [r("Wind pushed less", A.map(function(x){return (12*x)+"%";})), r("Counter-Quake — floors knocked off", A.map(function(x){return 1+Math.floor(x/2);})), r("Counter-Quake cooldown", A.map(function(x){return (42-2*x)+"s";}))];
         if (id === "mia") return [r("Run-end bonus", A.map(function(x){return "+"+curAmt("coin", x)+" / 5 floors";})), r("Set Square cooldown", A.map(function(x){return (27-2*x)+"s";}))];
-        if (id === "rex") return [r("Perfect regrowth bonus", A.map(function(x){return "+"+x+"px";})), r("Rivet Lock — widen by", A.map(function(x){return (10+5*x)+"px";})), r("Rivet Lock cooldown", A.map(function(x){return (34-2*x)+"s";}))];
+        if (id === "rex") return [r("Perfect regrowth bonus", A.map(function(x){return "+"+Math.round(x/6*100)+"%";})), r("Rivet Lock — widen by", A.map(function(x){return "~"+Math.round((10+5*x)/2.4)+"%";})), r("Rivet Lock cooldown", A.map(function(x){return (34-2*x)+"s";}))];
         if (id === "nova") return [r("XP bonus", A.map(function(x){return "+"+(5*x)+"%";})), r("Gem chance per Perfect", A.map(function(x){return (2*x)+"%";})), r("Nova Burst cooldown", A.map(function(x){return (40-2*x)+"s";}))];
-        if (id === "atlas") return [r("Block speed", A.map(function(x){return "-"+(3*x)+"%";})), r("Perfect window bonus", A.map(function(x){return "+"+Math.floor(1.5*x)+"px";})), r("Titan Drop cooldown", A.map(function(x){return (47-2*x)+"s";}))];
+        if (id === "atlas") return [r("Block speed", A.map(function(x){return "-"+(3*x)+"%";})), r("Perfect window bonus", A.map(function(x){return "+"+Math.round(Math.floor(1.5*x)/8*100)+"%";})), r("Titan Drop cooldown", A.map(function(x){return (47-2*x)+"s";}))];
         if (id === "pip") return [r("Coins every 5th Perfect", A.map(function(x){return "+"+x;}))];
         if (id === "nib") return [r("Miss saves per run", [1,1,2,2,3].map(function(x){return x+"×";}))];
         if (id === "bolt") return [r("Slow blocks per Second Wind", A.map(function(x){return Math.ceil(x/2);})), r("Blitz time per trigger", A.map(function(){return "+2s";}))];
-        if (id === "pebble") return [r("Block speed", A.map(function(x){return "-"+(2.5*x).toFixed(1)+"%";})), r("Perfect window bonus", [0,0,2,2,2].map(function(x){return "+"+x+"px";}))];
+        if (id === "pebble") return [r("Block speed", A.map(function(x){return "-"+(2.5*x).toFixed(1)+"%";})), r("Perfect window bonus", [0,0,25,25,25].map(function(x){return "+"+x+"%";}))];
         if (id === "coco") return [r("Bricks every 8th Perfect", A.map(function(x){return "+"+x;}))];
         if (id === "mochi") return [r("Bonus Treats on Daily Tower Payout", A.map(function(x){return "+"+Math.ceil(x/2);}))];
         if (id === "zip") return [r("Block speed", A.map(function(x){return "-"+(1.5*x).toFixed(1)+"%";})), r("Bonus coins every 6th Perfect", A.map(function(x){return "+"+Math.ceil(x/2);}))];
-        return [r("Perfect window bonus", A.map(function(x){return "+"+(2*x)+"px";})), r("Gem chance per Perfect", A.map(function(x){return (2*x)+"%";}))];
+        return [r("Perfect window bonus", A.map(function(x){return "+"+(25*x)+"%";})), r("Gem chance per Perfect", A.map(function(x){return (2*x)+"%";}))];
       }
       function crewFxAt(id, lv) { var keep = crewLevel[id]; crewLevel[id] = lv; var s = crewFx(id); crewLevel[id] = keep; return s; }
       var detailId = null;
@@ -4765,8 +4932,8 @@
         if (pb) pb.disabled = starBal() < PULL_COST.builder;
         if (pp) pp.disabled = treatBal() < PULL_COST.pet;
         var pb10 = document.getElementById("pullBuilder10Btn"), pp10 = document.getElementById("pullPet10Btn");
-        if (pb10) pb10.disabled = starBal() < PULL_COST.builder * 10;
-        if (pp10) pp10.disabled = treatBal() < PULL_COST.pet * 10;
+        if (pb10) pb10.disabled = starBal() < PULL10_COST.builder;
+        if (pp10) pp10.disabled = treatBal() < PULL10_COST.pet;
         /* Short label only on the shop panels — full pack contents and drop rates live in the FAQ. */
         document.querySelectorAll(".pack-odds").forEach(function (po) {
           var inHelpers = po.closest && po.closest("#petsOverlay");
@@ -4828,10 +4995,11 @@
           if (locked) md.textContent = "Unlocks at Profile Level 3";
           else if (m === "coop") md.textContent = profileLevel < MP_UNLOCK ? "2 players · different phones · 🔒 Online at Lv 3" : "2 players · different phones";
           else if (m === "city") md.textContent = profileLevel < 2 ? "Permanent skyline · 🔒 Bricks unlock at Lv 2" : MODE_MD[m];
+          else if (m === "daily") { var dhc = dailyHighReward(40); md.innerHTML = "Clear 20 · Great 30 · Excellent 40+ · 40+ = +" + curAmt("star", dhc.stars) + " +" + curAmt("treat", dhc.treats) + " daily"; }
           else if (m === "gauntlet") {
             if (mn) mn.textContent = "Gauntlet · " + GAUNTLET_TARGET + " floors";
             var grw = gauntletReward(GAUNTLET_TARGET);
-            md.innerHTML = "3 lives · clear = +" + curAmt("coin", grw.coins) + " · +" + curAmt("gem", grw.gems) + " · next target " + (GAUNTLET_TARGET + 5);
+            md.innerHTML = "3 lives · clear = +" + curAmt("coin", grw.coins) + " · +" + curAmt("gem", grw.gems) + (grw.stars > 0 ? " · +" + curAmt("star", grw.stars) + " · +" + curAmt("treat", grw.treats) + (grw.starTreatMult > 1 ? " (×2 Season Pass)" : "") : "") + " · next target " + (GAUNTLET_TARGET + 5);
           }
           else md.textContent = MODE_MD[m];
         });
@@ -4972,6 +5140,7 @@
           if (treatBal() < cost) { crewMsg = "Not enough " + curIcon("treat") + " — earn them from the Daily Tower (your best tier each day pays them, once), Daily Challenges and the Gem Exchange. Regular runs don't pay Treats."; renderCrewCards(); return; }
           treats = treatBal() - cost; /* Helpers are paid for in Treats ONLY */
         }
+        addQuestProgress({ packs: 1 });
         var drawn = drawOneCrew(kind);
         var id = drawn.id, isNew = drawn.isNew;
         if (isNew) {
@@ -5013,9 +5182,10 @@
       }
       function doPullMany(kind) {
         initAudio();
-        var total = PULL_COST[kind] * 10;
+        var total = PULL10_COST[kind];
         if (kind === "builder") { if (starBal() < total) { crewMsg = "Not enough " + curIcon("star") + " for ×10."; renderCrewCards(); return; } stars = starBal() - total; }
         else { if (treatBal() < total) { crewMsg = "Not enough " + curIcon("treat") + " for ×10."; renderCrewCards(); return; } treats = treatBal() - total; }
+        addQuestProgress({ packs: 1 });
         var draws = [], names = [], news = 0;
         for (var i = 0; i < 10; i++) { var d = drawOneCrew(kind); draws.push(d); names.push(CREW[d.id].name + (d.isNew ? " ★NEW" : "")); if (d.isNew) news++; }
         crewMsg = "×10 pack: " + news + " new! " + names.join(" · ");
@@ -5465,8 +5635,8 @@
         updateHUD(); updateRace();
       }
       function useTimeBoost() {
-        if (state !== "playing" || mode !== "blitz" || coins < 25) return;
-        coins -= 25;
+        if (state !== "playing" || mode !== "blitz" || coins < 40) return;
+        coins -= 40;
         blitzTime = Math.min(99, blitzTime + 5);
         sndPower();
         addText(W / 2, 132, "+5 SECONDS", "#ffd166", 20);
@@ -5999,10 +6169,21 @@
              once a day — guarded like the Treats step-up so replaying the
              Daily Tower can't farm it */
           if (score >= 20 && !dailyStarsPaid[dkT]) { dailyStarsPaid[dkT] = 1; starsThisRun += 1; stars = starBal() + 1; creditNote(1, "Stars", "Daily Tower " + dailyTier.label + " tier — solo path"); }
-        }
-        treatsThisRun = dailyTreatsPaidNow;
+          /* 40+ Stars+Treats bonus: once a day on best result, step-up
+             pays only the difference; Season Pass doubles it */
+          var dh = dailyHighReward(score);
+          var dhPaid = dailyHighPaid[dkT] || { stars: 0, treats: 0 };
+          var dhStars = Math.max(0, dh.stars - dhPaid.stars), dhTreats = Math.max(0, dh.treats - dhPaid.treats);
+          dailyHighRun = { stars: dhStars, treats: dhTreats, mult: dh.mult, base: dh.base };
+          if (dhStars > 0 || dhTreats > 0) {
+            dailyHighPaid[dkT] = { stars: Math.max(dhPaid.stars, dh.stars), treats: Math.max(dhPaid.treats, dh.treats) };
+            if (dhStars > 0) { starsThisRun += dhStars; stars = starBal() + dhStars; creditNote(dhStars, "Stars", "Daily Tower " + score + " floors — 40+ bonus" + (dh.mult > 1 ? " (×2 Season Pass)" : "")); }
+            if (dhTreats > 0) { treats = treatBal() + dhTreats; creditNote(dhTreats, "Treats", "Daily Tower " + score + " floors — 40+ bonus" + (dh.mult > 1 ? " (×2 Season Pass)" : "")); }
+          }
+        } else dailyHighRun = null;
+        treatsThisRun = dailyTreatsPaidNow + (dailyHighRun ? dailyHighRun.treats : 0);
         if (roster.builder === "mia") { var miaBonus = Math.floor(score / 5) * crewLvl("mia"); earned += miaBonus; coins += miaBonus; crewCoinsThisRun += miaBonus; }
-        treats = treatBal() + treatsThisRun;
+        treats = treatBal() + dailyTreatsPaidNow; /* 40+ bonus treats already credited above */
         /* profile XP: floors + perfects, bonuses for Daily finishes and duel wins */
         xpThisRun = score * 2 + perfects * 3 +
           (dailyTier ? dailyTier.xp : 0) +
@@ -6038,6 +6219,8 @@
           gems += gauntletRw.gems; gemsThisRun += gauntletRw.gems;
           creditNote(gauntletRw.coins, "Coins", "Gauntlet cleared — " + gauntletClearedTarget + " floors");
           creditNote(gauntletRw.gems, "Gems", "Gauntlet cleared — next target " + (gauntletClearedTarget + 5));
+          if (gauntletRw.stars > 0) { starsThisRun += gauntletRw.stars; stars = starBal() + gauntletRw.stars; creditNote(gauntletRw.stars, "Stars", "Gauntlet " + gauntletClearedTarget + " clear — 60+ bonus" + (gauntletRw.starTreatMult > 1 ? " (×2 Season Pass)" : "")); }
+          if (gauntletRw.treats > 0) { treatsThisRun += gauntletRw.treats; treats = treatBal() + gauntletRw.treats; creditNote(gauntletRw.treats, "Treats", "Gauntlet " + gauntletClearedTarget + " clear — 60+ bonus" + (gauntletRw.starTreatMult > 1 ? " (×2 Season Pass)" : "")); }
           GAUNTLET_TARGET = gauntletClearedTarget + 5; /* next run is +5 harder */
         }
         /* Co-op online teamwork bonus: 25+ floors together pays +3 gems
@@ -6087,9 +6270,14 @@
         }
         recordRunWeekly(mode, score); /* league pts · friends best · guild contribution · war pts */
         updateChallenges();
+        addWeeklyProgress({ floors: score, perfects: perfects, duelWins: (mode === "sabotage" && duelWon) ? 1 : 0, gauntletClears: gauntletCleared ? 1 : 0, dailyClears: (mode === "daily" && score >= 20) ? 1 : 0 });
         checkAchievements();
         ensureSeason();
-        season.pts += score + perfects;
+        /* Season points: quests are the main source now; play adds a
+           small trickle (was floors+Perfects in full — tiers were far
+           too quick). Thresholds also doubled, progress scaled ×2. */
+        season.pts += Math.floor((score + perfects) / 4);
+        addQuestProgress({ floors: score, perfects: perfects, duelWins: (mode === "sabotage" && duelWon) ? 1 : 0, gauntletClears: gauntletCleared ? 1 : 0, dailyClears: (mode === "daily" && score >= 20) ? 1 : 0, cityBuildings: (mode === "city" && score >= 3) ? 1 : 0, packs: 0 });
         /* every Treats / Stars credit this run is announced, with its
            source — no silent wallet changes */
         if (creditNotes.length) walletToast(creditNotes.join("<br>"));
@@ -6147,8 +6335,10 @@
           if (gemsThisRun > 0) earnChips += '<span class="earn-chip">+' + curAmt("gem", gemsThisRun) + '</span>';
           if (bricksThisRun > 0) earnChips += '<span class="earn-chip">+' + curAmt("brick", bricksThisRun) + '</span>';
           else if (mode === "city" && profileLevel < 2) earnChips += '<span class="earn-chip">🔒 ' + curIcon("brick") + ' Bricks unlock at Lv 2</span>';
-          if (starsThisRun > 0) earnChips += '<span class="earn-chip">+' + curAmt("star", starsThisRun) + '</span>';
-          if (treatsThisRun > 0) earnChips += '<span class="earn-chip">+' + curAmt("treat", treatsThisRun) + '</span>';
+          if (starsThisRun > 0) earnChips += '<span class="earn-chip star-treat">+' + curAmt("star", starsThisRun) + ' Stars</span>';
+          if (treatsThisRun > 0) earnChips += '<span class="earn-chip star-treat">+' + curAmt("treat", treatsThisRun) + ' Treats</span>';
+          if (mode === "daily" && dailyHighRun && (dailyHighRun.stars > 0 || dailyHighRun.treats > 0)) earnChips += '<span class="earn-chip lvl">40+ bonus +' + curAmt("star", dailyHighRun.stars) + ' · +' + curAmt("treat", dailyHighRun.treats) + (dailyHighRun.mult > 1 ? ' · ×2 Season Pass' : '') + '</span>';
+          else if (mode === "daily") earnChips += '<span class="earn-chip">40+ floors: +' + curAmt("star", 2) + ' · +' + curAmt("treat", 2) + ' daily bonus (more every +10)</span>';
           /* Daily top-score bonus gets its OWN labelled chip on the
              game-over card — not buried in the FAQ or the City panel */
           if (mode === "daily" && dailyTopRun && (dailyTopRun.gems > 0 || dailyTopRun.treats > 0)) earnChips += '<span class="earn-chip lvl">★ Top ' + dailyTopRun.pool + ' today — bonus paid</span>';
@@ -6194,6 +6384,7 @@
               ? "One revive per run — keeps your tower and score. In the real app this is the rewarded-ad spot."
               : (reviveUsed ? "Revive already used this run." : "Stack at least 3 blocks to unlock a revive."));
           overOverlay.hidden = false;
+          flushFlyQueue();
           renderCrew();
         }, reducedMotion ? 60 : 650);
       }
@@ -6407,7 +6598,7 @@
         var cn = document.getElementById("coreNote"); if (cn) cn.textContent = "Power Core Lv " + powerCore + " · Revive Tokens: " + reviveTokens;
         var rtc = document.getElementById("reviveTokenCount"); if (rtc) rtc.textContent = reviveTokens;
         var rtc2 = document.getElementById("reviveTokenCount2"); if (rtc2) rtc2.textContent = reviveTokens;
-        var brc = document.getElementById("buyReviveCoinBtn"); if (brc) brc.disabled = coins < 600;
+        var brc = document.getElementById("buyReviveCoinBtn"); if (brc) brc.disabled = coins < 900;
         /* Star / Treat packs: one pack of ANY size per currency per day —
            once today's pack is bought, every size in that group locks */
         document.querySelectorAll("[data-iap]").forEach(function (b) {
@@ -6535,7 +6726,7 @@
         } else if (wantGauntletIntro) {
           gauntletIntroSeen = true;
           var grw2 = gauntletReward(GAUNTLET_TARGET);
-          showIntroBanner("⚔️ Gauntlet: reach <b>" + GAUNTLET_TARGET + " floors</b> with 3 lives · clear = +" + curAmt("coin", grw2.coins) + " · +" + curAmt("gem", grw2.gems) + ". Tap to clear.", false);
+          showIntroBanner("⚔️ Gauntlet: reach <b>" + GAUNTLET_TARGET + " floors</b> with 3 lives · clear = +" + curAmt("coin", grw2.coins) + " · +" + curAmt("gem", grw2.gems) + (grw2.stars > 0 ? " · +" + curAmt("star", grw2.stars) + " · +" + curAmt("treat", grw2.treats) + (grw2.starTreatMult > 1 ? " (×2 Season Pass)" : "") : "") + ". Tap to clear.", false);
         } else if (isOnlineCoop() && coopIntroPending) {
           coopIntroPending = false;
           showIntroBanner("Co-op online with <b>" + escHtml(partnerName()) + "</b> (prototype partner) — alternate drops on one shared tower. " + (coopRoom && coopRoom.host ? "You drop first." : escHtml(partnerName()) + " drops first.") + " Tap to clear.", false);
@@ -6708,8 +6899,8 @@
       }
       function payReward(rw, source, notes) {
         if (rw.gems) gems += rw.gems;
-        if (rw.stars) stars = starBal() + rw.stars;
-        if (rw.treats) treats = treatBal() + rw.treats;
+        if (rw.stars) { stars = starBal() + rw.stars; announceCurrency("star", rw.stars, source); }
+        if (rw.treats) { treats = treatBal() + rw.treats; announceCurrency("treat", rw.treats, source); }
         if (rw.coins) coins += rw.coins;
         if (rw.bricks) bricks += rw.bricks;
         if (notes) notes.push("+" + rwHtml(rw) + " — <span class=\"wt-src\">" + source + "</span>");
@@ -6891,6 +7082,7 @@
       /* ---------- weekly rollover: pay once, toast on Guild open ---------- */
       function ensureWeeklySystems() {
         var wk = weekKey(), notes = [];
+        if (typeof ensureWeeklyAch === "function" && typeof weeklyAch !== "undefined") ensureWeeklyAch();
         if (!league.week) league.week = wk;
         if (!warState.week) warState.week = wk;
         if (!friendsWeek.week) { friendsWeek.week = wk; friendsWeek.you = weekScores.You || 0; }
@@ -7143,6 +7335,51 @@
         { id: "profile8", name: "Skyline Legend", desc: "Reach Profile Level 8", rw: 30, test: function () { return profileLevel >= 8; } }
       ];
       var achDone = {};
+      /* Weekly achievements: 3 rotating every Monday (league rollover),
+         separate from the 9 LIFETIME milestones above. */
+      var WEEKLY_POOL = [
+        { id: "w_floors300", metric: "floors", n: 300, name: "Weekly Builder", desc: "Stack 300 floors this week", rw: { gems: 15, stars: 2 } },
+        { id: "w_perf40", metric: "perfects", n: 40, name: "Weekly Precision", desc: "Land 40 Perfects this week", rw: { gems: 12, treats: 2 } },
+        { id: "w_duels3", metric: "duelWins", n: 3, name: "Weekly Duelist", desc: "Win 3 Sabotage duels this week", rw: { gems: 15, stars: 3 } },
+        { id: "w_gauntlet1", metric: "gauntletClears", n: 1, name: "Weekly Gauntlet", desc: "Clear the Gauntlet once this week", rw: { gems: 12, treats: 3 } },
+        { id: "w_floors600", metric: "floors", n: 600, name: "Weekly Skyline", desc: "Stack 600 floors this week", rw: { gems: 25, stars: 4 } },
+        { id: "w_perf90", metric: "perfects", n: 90, name: "Weekly Perfectionist", desc: "Land 90 Perfects this week", rw: { gems: 20, treats: 4 } }
+      ];
+      var weeklyAch = { week: "", prog: {}, claimed: {} };
+      function ensureWeeklyAch() {
+        var wk = weekKey();
+        if (weeklyAch.week !== wk) weeklyAch = { week: wk, prog: {}, claimed: {} };
+      }
+      function weeklyAchSet() {
+        ensureWeeklyAch();
+        var monday = weekMondayDate(weeklyAch.week);
+        var weekNum = Math.floor(monday.getTime() / (7 * 86400000));
+        var base = ((weekNum % WEEKLY_POOL.length) + WEEKLY_POOL.length) % WEEKLY_POOL.length;
+        return [WEEKLY_POOL[base], WEEKLY_POOL[(base + 2) % WEEKLY_POOL.length], WEEKLY_POOL[(base + 4) % WEEKLY_POOL.length]];
+      }
+      function addWeeklyProgress(d) {
+        ensureWeeklyAch();
+        Object.keys(d).forEach(function (k) { weeklyAch.prog[k] = (weeklyAch.prog[k] || 0) + (d[k] || 0); });
+      }
+      function weeklyReadyCount() {
+        var n = 0;
+        weeklyAchSet().forEach(function (a) { if (!weeklyAch.claimed[a.id] && (weeklyAch.prog[a.metric] || 0) >= a.n) n++; });
+        return n;
+      }
+      function collectWeekly(id) {
+        ensureWeeklyAch();
+        var a = null;
+        weeklyAchSet().forEach(function (x) { if (x.id === id) a = x; });
+        if (!a || weeklyAch.claimed[id] || (weeklyAch.prog[a.metric] || 0) < a.n) return;
+        weeklyAch.claimed[id] = true;
+        var notes = [];
+        if (a.rw.gems) { gems += a.rw.gems; notes.push("+" + curAmt("gem", a.rw.gems)); }
+        if (a.rw.stars) { stars = starBal() + a.rw.stars; notes.push("<b>+" + curAmt("star", a.rw.stars) + " Stars</b>"); announceCurrency("star", a.rw.stars, a.name); }
+        if (a.rw.treats) { treats = treatBal() + a.rw.treats; notes.push("<b>+" + curAmt("treat", a.rw.treats) + " Treats</b>"); announceCurrency("treat", a.rw.treats, a.name); }
+        sndPower();
+        walletToast("🏅 <b>Weekly achievement collected</b> — " + a.name + "<br>" + notes.join(" · "));
+        saveGame(); updateHUD(); renderMeta();
+      }
       function checkAchievements() {
         /* Met achievements wait for a Collect tap — no silent auto-pay.
            achReady = met, achDone = collected + paid. */
@@ -7161,6 +7398,7 @@
           if (ch && (challenges.prog[ch.id] || 0) >= ch.n && !challenges.claimed[ch.id]) n++;
         });
         ACHIEVEMENTS.forEach(function (a) { if (achReady[a.id] && !achDone[a.id]) n++; });
+        n += weeklyReadyCount();
         return n;
       }
       function collectChallenge(id) {
@@ -7172,8 +7410,8 @@
         var notes = [];
         if (ch.rw.coins) { coins += ch.rw.coins; notes.push("+" + curAmt("coin", ch.rw.coins)); }
         if (ch.rw.gems) { gems += ch.rw.gems; notes.push("+" + curAmt("gem", ch.rw.gems)); }
-        if (ch.rw.treats) { treats = treatBal() + ch.rw.treats; notes.push("+" + curAmt("treat", ch.rw.treats)); }
-        if (ch.rw.stars) { stars = starBal() + ch.rw.stars; notes.push("+" + curAmt("star", ch.rw.stars)); }
+        if (ch.rw.treats) { treats = treatBal() + ch.rw.treats; notes.push("<b>+" + curAmt("treat", ch.rw.treats) + " Treats</b>"); announceCurrency("treat", ch.rw.treats, ch.label); }
+        if (ch.rw.stars) { stars = starBal() + ch.rw.stars; notes.push("<b>+" + curAmt("star", ch.rw.stars) + " Stars</b>"); announceCurrency("star", ch.rw.stars, ch.label); }
         if (ch.rw.bricks && profileLevel >= 2) { bricks += ch.rw.bricks; notes.push("+" + curAmt("brick", ch.rw.bricks)); }
         sndPower();
         walletToast("🎯 <b>Challenge collected</b> — " + ch.label + "<br>" + notes.join(" · "));
@@ -7193,31 +7431,116 @@
       /* ---------- seasons: 6 weeks, themed, free + paid pass tracks ---------- */
       var SEASON_THEMES = ["Harbour Lights", "Neon Nights", "Garden Skies", "Golden Hour"];
       var SEASON_LEN = 42;
+      /* Tier thresholds DOUBLED in Feedback 2 (points were too easy);
+         existing points scale ×2 on migration so tier/claims are
+         identical — see loadGame season.v2. */
       var SEASON_TIERS = [
-        { pts: 100, free: { coins: 100 }, paid: { gems: 15 } },
-        { pts: 250, free: { gems: 8 }, paid: { treats: 3 } },
-        { pts: 450, free: { bricks: 40 }, paid: { coins: 300 } },
-        { pts: 700, free: { coins: 200 }, paid: { gems: 30 } },
-        { pts: 1000, free: { skin: "harbour" }, paid: { bricks: 200 } },
-        { pts: 1400, free: { gems: 20 }, paid: { treats: 6 } },
-        { pts: 1900, free: { bricks: 120 }, paid: { gems: 50 } },
-        { pts: 2500, free: { gems: 35 }, paid: { beacon: true } }
+        { pts: 200, free: { coins: 100 }, paid: { gems: 15 } },
+        { pts: 500, free: { gems: 8 }, paid: { treats: 3 } },
+        { pts: 900, free: { bricks: 40 }, paid: { coins: 300 } },
+        { pts: 1400, free: { coins: 200 }, paid: { gems: 30 } },
+        { pts: 2000, free: { skin: "harbour" }, paid: { bricks: 200 } },
+        { pts: 2800, free: { gems: 20 }, paid: { treats: 6 } },
+        { pts: 3800, free: { bricks: 120 }, paid: { gems: 50 } },
+        { pts: 5000, free: { gems: 35 }, paid: { beacon: true } }
       ];
-      var season = { key: "", pts: 0, pass: false, claimed: {} }; /* pass = paid track owned/active this season; starts inactive on a fresh start */
+      var season = { key: "", pts: 0, pass: false, claimed: {}, v2: true, quests: null }; /* pass = paid track owned/active this season; starts inactive on a fresh start */
+      var seasonView = "rewards"; /* rewards | quests */
+      /* Season quests — the main source of season points. Daily quests
+         pay ~40 pts each (3/day ≈ a tier every ~2 days early on);
+         seasonal quests are the long haul. Play adds a small trickle. */
+      var DAILY_QUEST_POOL = [
+        { id: "q_perf15", metric: "perfects", n: 15, label: "Land 15 Perfects", pts: 40 },
+        { id: "q_floors200", metric: "floors", n: 200, label: "Stack 200 floors", pts: 40 },
+        { id: "q_daily1", metric: "dailyClears", n: 1, label: "Clear the Daily Tower (20+ floors)", pts: 40 },
+        { id: "q_duel1", metric: "duelWins", n: 1, label: "Win a Sabotage duel", pts: 50 },
+        { id: "q_pack1", metric: "packs", n: 1, label: "Open a Builder or Pet pack", pts: 30 },
+        { id: "q_city3", metric: "cityBuildings", n: 3, label: "Build 3 city buildings", pts: 40 },
+        { id: "q_perf30", metric: "perfects", n: 30, label: "Land 30 Perfects", pts: 60 },
+        { id: "q_floors120", metric: "floors", n: 120, label: "Stack 120 floors", pts: 30 }
+      ];
+      var SEASON_QUESTS = [
+        { id: "sq_floors", metric: "floors", n: 5000, label: "Stack 5,000 floors this season", pts: 400 },
+        { id: "sq_perf", metric: "perfects", n: 300, label: "Land 300 Perfects this season", pts: 350 },
+        { id: "sq_gauntlet", metric: "gauntletClears", n: 5, label: "Clear the Gauntlet 5 times this season", pts: 300 }
+      ];
+      function questById(pool, id) { for (var i = 0; i < pool.length; i++) if (pool[i].id === id) return pool[i]; return null; }
+      function ensureSeasonQuests() {
+        var dk = todayKey();
+        if (!season.quests || typeof season.quests !== "object") season.quests = { day: "", ids: [], prog: {}, claimed: {}, rerolls: 0, sProg: {}, sClaimed: {} };
+        var q = season.quests;
+        if (!q.sProg) q.sProg = {};
+        if (!q.sClaimed) q.sClaimed = {};
+        if (q.day !== dk || !Array.isArray(q.ids) || q.ids.length !== 3) {
+          var rng = mulberry32(hashStr("squest-" + dk));
+          var idxs = DAILY_QUEST_POOL.map(function (_, i) { return i; }), picks = [];
+          for (var i = 0; i < 3; i++) picks.push(DAILY_QUEST_POOL[idxs.splice(Math.floor(rng() * idxs.length), 1)[0]].id);
+          q.day = dk; q.ids = picks; q.prog = {}; q.claimed = {}; q.rerolls = 0;
+        }
+        return q;
+      }
+      function addQuestProgress(d) {
+        ensureSeason();
+        var q = ensureSeasonQuests();
+        q.ids.forEach(function (id) {
+          var quest = questById(DAILY_QUEST_POOL, id);
+          if (quest && d[quest.metric]) q.prog[id] = (q.prog[id] || 0) + d[quest.metric];
+        });
+        SEASON_QUESTS.forEach(function (quest) {
+          if (d[quest.metric]) q.sProg[quest.id] = (q.sProg[quest.id] || 0) + d[quest.metric];
+        });
+      }
+      function questReadyCount() {
+        var q = ensureSeasonQuests(), n = 0;
+        q.ids.forEach(function (id) { var quest = questById(DAILY_QUEST_POOL, id); if (quest && !q.claimed[id] && (q.prog[id] || 0) >= quest.n) n++; });
+        SEASON_QUESTS.forEach(function (quest) { if (!q.sClaimed[quest.id] && (q.sProg[quest.id] || 0) >= quest.n) n++; });
+        return n;
+      }
+      function claimQuest(kind, id) {
+        ensureSeason();
+        var q = ensureSeasonQuests();
+        var quest = kind === "seasonal" ? questById(SEASON_QUESTS, id) : questById(DAILY_QUEST_POOL, id);
+        if (!quest) return;
+        var prog = kind === "seasonal" ? (q.sProg[id] || 0) : (q.prog[id] || 0);
+        var claimed = kind === "seasonal" ? q.sClaimed : q.claimed;
+        if (claimed[id] || prog < quest.n) return;
+        claimed[id] = true;
+        season.pts += quest.pts;
+        sndPower();
+        walletToast("🎟️ <b>Quest complete</b> — " + quest.label + "<br>+" + quest.pts + " season pts · now <b>" + season.pts + " pts</b>");
+        saveGame(); updateHUD(); renderMeta();
+      }
+      function rerollQuest(id) {
+        ensureSeason();
+        var q = ensureSeasonQuests();
+        var slot = q.ids.indexOf(id);
+        if (slot < 0 || q.claimed[id]) return;
+        var free = (q.rerolls || 0) < 1;
+        var options = DAILY_QUEST_POOL.filter(function (quest) { return q.ids.indexOf(quest.id) < 0; });
+        if (!options.length) return;
+        var rng = mulberry32(hashStr("reroll-" + q.day + "-" + id + "-" + (q.rerolls || 0)));
+        var next = options[Math.floor(rng() * options.length)];
+        q.ids[slot] = next.id;
+        delete q.prog[id];
+        q.rerolls = (q.rerolls || 0) + 1;
+        walletToast(free ? "🔀 <b>Quest rerolled</b> (free reroll used) — " + next.label : "🔀 <b>Quest rerolled</b> (simulated ad) — " + next.label);
+        saveGame(); renderMeta();
+      }
       function seasonInfo() {
         var start = new Date(2026, 10, 30);
         var days = Math.floor((new Date() - start) / 86400000);
         if (days < 0) days = 0;
         var id = Math.floor(days / SEASON_LEN);
-        return { id: id, key: "S" + (id + 1), theme: SEASON_THEMES[id % SEASON_THEMES.length], dayIn: days % SEASON_LEN, daysLeft: SEASON_LEN - (days % SEASON_LEN) };
+        return { id: id, key: "S" + (id + 1), theme: SEASON_THEMES[id % SEASON_THEMES.length], dayIn: days % SEASON_LEN, daysLeft: SEASON_LEN - (days % SEASON_LEN), endsAt: start.getTime() + (id + 1) * SEASON_LEN * 86400000 };
       }
       function ensureSeason() {
         var inf = seasonInfo();
         if (season.key !== inf.key) {
           /* New season: points/claims reset and the pass lapses.
              Within a season the pass state is never force-reset. */
-          season = { key: inf.key, pts: 0, pass: false, claimed: {} };
+          season = { key: inf.key, pts: 0, pass: false, claimed: {}, v2: true, quests: null };
         }
+        ensureSeasonQuests();
       }
       /* Season Pass active = current season running AND paid track
          owned. Harbour Lights (skin) and the Season Beacon (landmark)
@@ -7375,7 +7698,7 @@
             gauntlet: [warBest.gauntlet || 0, 30], boss30: [warBest.boss || 0, 30],
             profile8: [profileLevel, 8]
           };
-          var aHtml = "", achDoneCount = 0, achReadyCount = 0;
+          var aHtml = '<div class="ach-sec-head">🏅 Lifetime <span class="scope-chip">Lifetime</span></div>', achDoneCount = 0, achReadyCount = 0;
           ACHIEVEMENTS.forEach(function (a) {
             var done = !!achDone[a.id];
             var ready = !done && !!achReady[a.id];
@@ -7390,11 +7713,27 @@
                 : ready ? '<button class="collect-btn" type="button" data-collect-ach="' + a.id + '">Collect ' + curIcon("gem") + ' ' + a.rw + '</button>'
                 : curIcon("gem") + ' ' + a.rw) + '</span></div>';
           });
+          /* Weekly set — rotates every Monday with the league rollover */
+          var wSet = weeklyAchSet(), wDone = 0, wReady = 0;
+          aHtml += '<div class="ach-sec-head">📅 This week <span class="scope-chip weekly">Weekly · resets Mon</span></div>';
+          wSet.forEach(function (a) {
+            var done = !!weeklyAch.claimed[a.id];
+            var cur = Math.min(weeklyAch.prog[a.metric] || 0, a.n);
+            var ready = !done && cur >= a.n;
+            if (done) wDone++;
+            if (ready) wReady++;
+            aHtml += '<div class="lrow"><span class="nm">' + a.name + '<br><span style="font-size:.76rem;color:var(--muted)">' + a.desc + '</span>' +
+              '<div class="meta-bar"><i style="width:' + Math.round(cur / a.n * 100) + '%"></i></div>' +
+              '<span style="font-size:.76rem;color:var(--muted);font-weight:700">' + cur.toLocaleString() + ' / ' + a.n.toLocaleString() + '</span></span>' +
+              '<span class="sc">' + (done ? '<span class="ach-done">✓ Collected ' + rwText(a.rw) + '</span>'
+                : ready ? '<button class="collect-btn" type="button" data-collect-weekly="' + a.id + '">Collect ' + rwText(a.rw) + '</button>'
+                : rwText(a.rw)) + '</span></div>';
+          });
           ab.innerHTML = aHtml + '<p class="note"><b>' + lifePerfects + '</b> Perfects · <b>' + lifeFloors + '</b> floors all-time</p>';
           var cab = document.getElementById("chalAchBadge");
-          if (cab) cab.textContent = achReadyCount > 0 ? "Collect!" : achDoneCount + "/" + ACHIEVEMENTS.length + " done";
+          if (cab) cab.textContent = (achReadyCount + wReady) > 0 ? "Collect!" : achDoneCount + "/" + ACHIEVEMENTS.length + " · W " + wDone + "/3";
           /* red (!) on the Challenges tile until everything is collected */
-          var collectN = chReady + achReadyCount;
+          var collectN = chReady + achReadyCount + wReady;
           document.querySelectorAll(".daily-badge").forEach(function (bd) {
             if (collectN > 0) { bd.textContent = "!"; bd.classList.add("collect-alert"); bd.classList.remove("all-done"); }
             else {
@@ -7406,24 +7745,87 @@
           var cdb2 = document.getElementById("chalDailyBadge");
           if (cdb2) cdb2.textContent = chReady > 0 ? "Collect!" : chDone + "/" + challenges.ids.length + " done";
         }
-        /* season */
+        /* season — Timeline-style track: header, Rewards|Quests */
         var sb = document.getElementById("seasonBox");
         if (sb) {
           var inf = seasonInfo();
           var passActive = seasonPassActive();
-          var sHtml = '<p class="note" style="margin-top:0"><b>' + inf.theme + '</b> · ' + inf.daysLeft + ' days left · <b>' + season.pts + ' pts</b></p>' +
-            '<div class="meta-bar"><i style="width:' + Math.min(100, Math.round(season.pts / SEASON_TIERS[SEASON_TIERS.length - 1].pts * 100)) + '%"></i></div>';
-          if (!passActive) sHtml += '<p class="note"><b>Season Pass not active</b> · Harbour Lights + Season Beacon locked 🔒</p><button class="mini-btn go" type="button" data-season-pass="1">Buy Season Pass — $4.99 sim</button> <span class="sim-badge">Simulated</span>';
-          else sHtml += '<p class="note"><b>Season Pass active ✓</b> · Harbour Lights + Season Beacon active while pass is active · simulated</p>';
-          SEASON_TIERS.forEach(function (t, i) {
-            var reached = season.pts >= t.pts;
-            var fC = season.claimed["f" + i], pC = season.claimed["p" + i];
-            sHtml += '<div class="season-row"><span class="sr-pts">' + t.pts + ' pts</span><span class="sr-rw">Free: ' + rwText(t.free) + '<span class="paid">Paid: ' + rwText(t.paid) + '</span></span>' +
-              (fC ? '<span class="ach-done">Free ✓</span>' : '<button class="mini-btn" type="button" data-season-claim="f:' + i + '"' + (reached ? "" : " disabled") + '>Claim free</button>') +
-              (pC ? '<span class="ach-done">Paid ✓</span>' : '<button class="mini-btn" type="button" data-season-claim="p:' + i + '"' + (reached && passActive ? "" : " disabled") + '>Claim paid</button>') + '</div>';
-          });
+          var q = ensureSeasonQuests();
+          var msLeft = Math.max(0, inf.endsAt - Date.now());
+          var dLeft = Math.floor(msLeft / 86400000), hLeft = Math.floor(msLeft % 86400000 / 3600000);
+          var reachedCount = SEASON_TIERS.filter(function (t) { return season.pts >= t.pts; }).length;
+          var nextTier = SEASON_TIERS[reachedCount] || null;
+          var prevPts = reachedCount > 0 ? SEASON_TIERS[reachedCount - 1].pts : 0;
+          var barPct = nextTier ? Math.min(100, Math.round((season.pts - prevPts) / (nextTier.pts - prevPts) * 100)) : 100;
+          function seasonCell(rw, track, i) {
+            var claimed = !!season.claimed[(track === "paid" ? "p" : "f") + i];
+            var reached = season.pts >= SEASON_TIERS[i].pts;
+            var passLocked = track === "paid" && !passActive;
+            var claimable = reached && !claimed && !passLocked;
+            var icon = "", amt = "", lbl = "";
+            if (rw.coins) { icon = curIcon("coin"); amt = rw.coins; lbl = "Coins"; }
+            else if (rw.gems) { icon = curIcon("gem"); amt = rw.gems; lbl = "Gems"; }
+            else if (rw.bricks) { icon = curIcon("brick"); amt = rw.bricks; lbl = "Bricks"; }
+            else if (rw.treats) { icon = curIcon("treat"); amt = rw.treats; lbl = "Treats"; }
+            else if (rw.stars) { icon = curIcon("star"); amt = rw.stars; lbl = "Stars"; }
+            else if (rw.skin) { icon = "🎟️"; amt = ""; lbl = "Harbour Lights skin"; }
+            else if (rw.beacon) { icon = "🗼"; amt = ""; lbl = "Season Beacon"; }
+            var inner = '<span class="sc-amt">' + amt + '</span><span class="sc-ic">' + icon + '</span><span class="sc-lbl">' + lbl + '</span>' +
+              (claimed ? '<span class="sc-check">✓</span>' : claimable ? '<span class="sc-claim">Claim</span>' : '<span class="sc-lock">🔒</span>');
+            var cls = "season-cell" + (track === "paid" ? " pass" : "") + (claimed ? " claimed" : claimable ? " claimable" : " locked");
+            var aria = (track === "paid" ? "Season Pass" : "Free") + " tier " + (i + 1) + ": " + (amt ? amt + " " : "") + lbl + (claimed ? " — claimed" : claimable ? " — tap to claim" : passLocked ? " — Season Pass locked" : " — locked at " + SEASON_TIERS[i].pts + " pts");
+            return claimable
+              ? '<button class="' + cls + '" type="button" data-season-claim="' + (track === "paid" ? "p" : "f") + ':' + i + '" aria-label="' + aria + '">' + inner + '</button>'
+              : '<div class="' + cls + '" role="img" aria-label="' + aria + '">' + inner + '</div>';
+          }
+          function questCard(quest, kind) {
+            var prog = kind === "seasonal" ? (q.sProg[quest.id] || 0) : (q.prog[quest.id] || 0);
+            var claimed = kind === "seasonal" ? !!q.sClaimed[quest.id] : !!q.claimed[quest.id];
+            var cur = Math.min(prog, quest.n), ready = !claimed && prog >= quest.n;
+            var side = claimed ? '<span class="q-done">✓ Claimed</span>'
+              : ready ? '<button class="q-btn claim" type="button" data-quest-claim="' + kind + ':' + quest.id + '">CLAIM</button>'
+              : kind === "daily" ? '<button class="q-btn" type="button" data-quest-reroll="' + quest.id + '">🔀 REROLL' + ((q.rerolls || 0) < 1 ? " · free" : " · ad (sim)") + '</button>'
+              : '<span class="q-done" style="background:#e2e8f0;color:#475569">Season</span>';
+            return '<div class="quest-card' + (claimed ? " done" : "") + '"><div class="q-main"><div class="q-txt">' + quest.label + '</div>' +
+              '<div class="q-bar"><div class="q-fill" style="width:' + Math.round(cur / quest.n * 100) + '%"></div><span class="q-prog">' + cur.toLocaleString() + '/' + quest.n.toLocaleString() + '</span></div></div>' +
+              '<div class="q-side">' + side + '<span class="q-pts">' + curIcon("gem") + quest.pts + ' pts</span></div></div>';
+          }
+          var sHtml = '<div class="season-banner"><div class="sb-theme">🎟️ ' + inf.theme + '</div>' +
+            '<div class="sb-sub">Season Pass · 6 weeks</div>' +
+            '<span class="season-count">🕐 Season ends in <b>' + dLeft + 'd ' + hLeft + 'h</b></span></div>' +
+            '<div class="season-head-row"><span class="tier-diamond" aria-label="Current tier ' + reachedCount + '"><span>' + reachedCount + '</span></span>' +
+            '<div class="season-ptsbar"><div class="sp-track"><div class="sp-fill" style="width:' + barPct + '%"></div>' +
+            '<span class="sp-txt">' + season.pts.toLocaleString() + (nextTier ? ' / ' + nextTier.pts.toLocaleString() : ' · MAX') + '</span></div></div>' +
+            (passActive
+              ? '<span class="mini-chip season-pass-btn"><b>👑 Pass active ✓</b></span>'
+              : '<button class="mini-btn go season-pass-btn" type="button" data-season-pass="1">👑 Season Pass<br>$4.99 sim</button>') +
+            '</div>';
+          if (seasonView === "quests") {
+            var midnight = new Date(); midnight.setHours(24, 0, 0, 0);
+            var msR = Math.max(0, midnight - Date.now());
+            var rH = Math.floor(msR / 3600000), rM = Math.floor(msR % 3600000 / 60000);
+            sHtml += '<div class="quest-sec-head"><span class="qsh">Daily Quests</span></div>' +
+              '<p class="quest-refresh">🕐 Refresh in <b>' + rH + 'h ' + rM + 'm</b></p>';
+            q.ids.forEach(function (id) { var quest = questById(DAILY_QUEST_POOL, id); if (quest) sHtml += questCard(quest, "daily"); });
+            sHtml += '<div class="quest-sec-head"><span class="qsh">Seasonal Quests</span></div>';
+            SEASON_QUESTS.forEach(function (quest) { sHtml += questCard(quest, "seasonal"); });
+          } else {
+            sHtml += '<div class="season-col-heads"><span class="sch free">FREE</span><span></span><span class="sch pass">👑 SEASON PASS</span></div>' +
+              '<div class="season-track"><span class="st-fill" style="height:' + Math.round(reachedCount / SEASON_TIERS.length * 100) + '%"></span>';
+            SEASON_TIERS.forEach(function (t, i) {
+              var isCurrent = i === Math.min(reachedCount, SEASON_TIERS.length - 1);
+              sHtml += '<div class="season-tier-row' + (season.pts >= t.pts ? " reached" : "") + (isCurrent ? " current" : "") + '" data-season-tier="' + i + '">' +
+                seasonCell(t.free, "free", i) +
+                '<span class="tier-circle" title="' + t.pts + ' pts">' + (i + 1) + '</span>' +
+                seasonCell(t.paid, "paid", i) + '</div>';
+            });
+            sHtml += '</div><p class="note" style="text-align:center">Tier points: ' + SEASON_TIERS.map(function (t) { return t.pts.toLocaleString(); }).join(" · ") + '</p>';
+          }
+          sHtml += '<div class="season-subtabs" role="tablist" aria-label="Season views">' +
+            '<button type="button" role="tab" data-season-view="rewards" aria-selected="' + (seasonView === "rewards") + '">REWARDS</button>' +
+            '<button type="button" role="tab" data-season-view="quests" aria-selected="' + (seasonView === "quests") + '">QUESTS' + (questReadyCount() > 0 ? ' !' : '') + '</button></div>';
           sb.innerHTML = sHtml;
-          var claimable = 0;
+          var claimable = questReadyCount();
           SEASON_TIERS.forEach(function (t2, i2) {
             if (season.pts >= t2.pts && !season.claimed["f" + i2]) claimable++;
             if (passActive && season.pts >= t2.pts && !season.claimed["p" + i2]) claimable++;
@@ -7500,6 +7902,10 @@
         }
       }
 
+      function scrollSeasonCurrent() {
+        var row = document.querySelector(".season-tier-row.current");
+        if (row && row.scrollIntoView) row.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+      }
       /* meta wiring: season claims, pass, friend actions, share */
       document.addEventListener("click", function (e) {
         var t = e.target && e.target.closest ? e.target : null;
@@ -7508,6 +7914,14 @@
         if (cc) { collectChallenge(cc.getAttribute("data-collect-chal")); return; }
         var ca = t.closest("[data-collect-ach]");
         if (ca) { collectAchievement(ca.getAttribute("data-collect-ach")); return; }
+        var cw = t.closest("[data-collect-weekly]");
+        if (cw) { collectWeekly(cw.getAttribute("data-collect-weekly")); return; }
+        var qc = t.closest("[data-quest-claim]");
+        if (qc) { var qp = qc.getAttribute("data-quest-claim").split(":"); claimQuest(qp[0], qp[1]); return; }
+        var qr = t.closest("[data-quest-reroll]");
+        if (qr) { rerollQuest(qr.getAttribute("data-quest-reroll")); return; }
+        var sv = t.closest("[data-season-view]");
+        if (sv) { seasonView = sv.getAttribute("data-season-view"); renderMeta(); if (seasonView === "rewards") scrollSeasonCurrent(); return; }
         var sc = t.closest("[data-season-claim]");
         if (sc) { var parts = sc.getAttribute("data-season-claim").split(":"); claimSeason(parts[0] === "p" ? "paid" : "free", Number(parts[1])); return; }
         if (t.closest("[data-season-pass]")) { ensureSeason(); season.pass = true; friendMsg = ""; sndPower(); walletToast("<b>Season Pass active ✓</b> — Harbour Lights + Season Beacon are active while the pass is active."); saveGame(); renderMeta(); refreshShop(); return; }
@@ -9078,6 +9492,7 @@
         renderMeta();
         var card = document.querySelector("#startOverlay .card");
         if (card) card.scrollTop = 0;
+        if (name === "season" && seasonView === "rewards") setTimeout(scrollSeasonCurrent, 60);
       }
       document.querySelectorAll("[data-chal-tab]").forEach(function (b) {
         b.addEventListener("click", function () { showChalTab(b.getAttribute("data-chal-tab")); });
@@ -9328,8 +9743,8 @@
             2200, function () {
               if (kind === "coin") coins += amt;
               else if (kind === "gem") gems += amt;
-              else if (kind === "treat") treats = treatBal() + amt;
-              else if (kind === "star") stars = starBal() + amt;
+              else if (kind === "treat") { treats = treatBal() + amt; announceCurrency("treat", amt, "Simulated ad"); }
+              else if (kind === "star") { stars = starBal() + amt; announceCurrency("star", amt, "Simulated ad"); }
               economyMsg = "Rewarded ad watched (simulated): +" + curAmt(kind, amt) + " · " + adWatchesLeft + " watches left today.";
               var cn2 = document.getElementById("currencyNote"); if (cn2) cn2.innerHTML = economyMsg;
               walletToast("▶ <b>Simulated ad reward</b><br>+" + curAmt(kind, amt));
@@ -9368,8 +9783,8 @@
           gems -= ex.cost;
           if (kind === "coin") coins += ex.amt;
           else if (kind === "brick") bricks += ex.amt;
-          else if (kind === "star") { stars = starBal() + ex.amt; exchangeCaps.star += ex.cost; }
-          else if (kind === "treat") { treats = treatBal() + ex.amt; exchangeCaps.treat += ex.cost; }
+          else if (kind === "star") { stars = starBal() + ex.amt; exchangeCaps.star += ex.cost; announceCurrency("star", ex.amt, "Gem Exchange"); }
+          else if (kind === "treat") { treats = treatBal() + ex.amt; exchangeCaps.treat += ex.cost; announceCurrency("treat", ex.amt, "Gem Exchange"); }
           economyMsg = "Exchanged " + curAmt("gem", ex.cost) + " → " + curAmt(kind, ex.amt) + ".";
           if (cnX) cnX.innerHTML = economyMsg;
           walletToast("⇄ <b>Gem Exchange</b><br>−" + curAmt("gem", ex.cost) + " · +" + curAmt(kind, ex.amt));
@@ -9385,7 +9800,7 @@
          currency, duplicates can't be bought at all, so even buying the
          whole currency half takes ~3 days and ≈ $31 — the 28-duplicate
          wall stays the real gate. Coin packs were raised (600 / 2,500 /
-         8,000) and coins gained a real sink (600-coin Revive Token) so
+         8,000) and coins gained a real sink (900-coin Revive Token) so
          they're worth buying. Gem and Brick ladders are unchanged. */
       var IAP = {
         gem_small: { gems: 100, label: "Small Gem Pack — +" + curAmt("gem", 100) }, gem_big: { gems: 650, label: "Big Gem Pack — +" + curAmt("gem", 650) }, gem_vault: { gems: 2000, label: "Mega Gem Vault — +" + curAmt("gem", "2,000") },
@@ -9406,7 +9821,7 @@
           if (cn3) cn3.innerHTML = economyMsg;
           return;
         }
-        if (pack.gems) gems += pack.gems; if (pack.coins) coins += pack.coins; if (pack.bricks) bricks += pack.bricks; if (pack.stars) stars = starBal() + pack.stars; if (pack.treats) treats = treatBal() + pack.treats;
+        if (pack.gems) gems += pack.gems; if (pack.coins) coins += pack.coins; if (pack.bricks) bricks += pack.bricks; if (pack.stars) { stars = starBal() + pack.stars; announceCurrency("star", pack.stars, pack.label); } if (pack.treats) { treats = treatBal() + pack.treats; announceCurrency("treat", pack.treats, pack.label); }
         var iapNotes = [];
         if (pack.stars) iapNotes.push("+" + curAmt("star", pack.stars) + " — <span class=\"wt-src\">" + pack.label.split(" — ")[0] + " (simulated purchase)</span>");
         if (pack.treats) iapNotes.push("+" + curAmt("treat", pack.treats) + " — <span class=\"wt-src\">" + pack.label.split(" — ")[0] + " (simulated purchase)</span>");
@@ -9422,10 +9837,10 @@
       });
       document.querySelectorAll("[data-buy-core]").forEach(function (b) { b.addEventListener("click", function () { var lv = Number(b.getAttribute("data-buy-core")); if (powerCore >= lv || gems < CORE_COSTS[lv]) return; gems -= CORE_COSTS[lv]; powerCore = lv; charges.widen++; charges.slow++; charges.shield++; sndPower(); updateHUD(); }); });
       document.querySelectorAll("[data-buy-revive-token]").forEach(function (b) { b.addEventListener("click", function () { if (gems < 75) return; gems -= 75; reviveTokens++; sndPower(); updateHUD(); }); });
-      /* coin sink: the same Revive Token for 600 coins, so coins have a
+      /* coin sink: the same Revive Token for 900 coins, so coins have a
          real high-value spend and Coin packs are worth buying */
       var brcBtn = document.getElementById("buyReviveCoinBtn");
-      if (brcBtn) brcBtn.addEventListener("click", function () { if (coins < 600) return; coins -= 600; reviveTokens++; economyMsg = "Revive Token bought for " + curAmt("coin", 600) + " — you now hold " + reviveTokens + "."; sndPower(); updateHUD(); saveGame(); });
+      if (brcBtn) brcBtn.addEventListener("click", function () { if (coins < 900) return; coins -= 900; reviveTokens++; economyMsg = "Revive Token bought for " + curAmt("coin", 900) + " — you now hold " + reviveTokens + "."; sndPower(); updateHUD(); saveGame(); });
       document.querySelectorAll("[data-buy-banner]").forEach(function (b) { b.addEventListener("click", function () { var k = b.getAttribute("data-buy-banner"); if (!banners[k]) { if (gems < BANNER_COSTS[k]) return; gems -= BANNER_COSTS[k]; banners[k] = true; } activeBanner = k; sndPower(); updateHUD(); }); });
       /* Sky Themes: tap card = preview the sky, button = Equip / Buy */
       document.getElementById("themeGrid").addEventListener("click", function (e) {
@@ -9488,6 +9903,7 @@
         var cost = kind === "builder" ? 400 : 350;
         if (kind === "builder") { if (starBal() < cost) { crewMsg = "Not enough " + curAmt("star", 400) + " for the Legendary Pack."; renderCrewCards(); return; } stars = starBal() - cost; }
         else { if (treatBal() < cost) { crewMsg = "Not enough " + curAmt("treat", 350) + " for the Legendary Pack."; renderCrewCards(); return; } treats = treatBal() - cost; }
+        addQuestProgress({ packs: 1 });
         var draws = drawLegendaryPack(kind);
         var names = [], news = 0;
         draws.forEach(function (d) { names.push(CREW[d.id].name + " (" + RARITY[CREW[d.id].rarity].label + ")" + (d.isNew ? " ★NEW" : "")); if (d.isNew) news++; });
@@ -9729,7 +10145,8 @@
         warState = { week: weekKey(), best: {}, dailyPts: {}, dayBest: {} };
         warBest = warState.best;
         leagueMsg = ""; warMsg = ""; friendsMsg = ""; guildBoardMsg = "";
-        dailyBest = {}; dailyTreatsPaid = {}; dailyTopPaid = {}; dailyStarsPaid = {};
+        dailyBest = {}; dailyTreatsPaid = {}; dailyTopPaid = {}; dailyStarsPaid = {}; dailyHighPaid = {}; dailyHighRun = null;
+        weeklyAch = { week: weekKey(), prog: {}, claimed: {} };
         dailyClaimed = false; adWatchesLeft = 3; economyMsg = "";
         iapBoughtToday = {}; iapGroupBoughtToday = {};
         noShapesIntro = false;
@@ -9737,7 +10154,7 @@
         lifePerfects = 0; lifeFloors = 0;
         challenges = { day: "", ids: [], prog: {}, claimed: {} };
         achDone = {};
-        season = { key: seasonInfo().key, pts: 0, pass: false, claimed: {} };
+        season = { key: seasonInfo().key, pts: 0, pass: false, claimed: {}, v2: true, quests: null };
         seasonBeaconOwned = false;
         guildChatMsgs = seedGuildChatMsgs();
         chatUnread = 3;
@@ -9765,7 +10182,8 @@
             dailyClaimed: dailyClaimed, adWatchesLeft: adWatchesLeft, iapBoughtToday: iapBoughtToday, iapGroupBoughtToday: iapGroupBoughtToday, dailyStarsPaid: dailyStarsPaid,
             noShapesIntro: noShapesIntro, legendaryPreviewUsed: legendaryPreviewUsed,
             lifePerfects: lifePerfects, lifeFloors: lifeFloors, league: league, warState: warState, friendsWeek: friendsWeek, guildWeek: guildWeek, guildMeta: guildMeta, challenges: challenges, achDone: achDone, achReady: achReady, season: season, seasonBeaconOwned: seasonBeaconOwned, freshStartDone: freshStartDone,
-            playerName: playerName, gauntletTarget: GAUNTLET_TARGET, exchangeCaps: exchangeCaps, adCaps: adCaps
+            playerName: playerName, gauntletTarget: GAUNTLET_TARGET, exchangeCaps: exchangeCaps, adCaps: adCaps,
+            dailyHighPaid: dailyHighPaid, weeklyAch: weeklyAch
           };
           localStorage.setItem(SAVE_KEY, JSON.stringify(s));
         } catch (e) { /* storage full / blocked — the game still plays, it just won't persist */ }
@@ -9853,7 +10271,19 @@
         if (s.exchangeCaps && typeof s.exchangeCaps === "object") exchangeCaps = { day: String(s.exchangeCaps.day || ""), star: num(s.exchangeCaps.star, 0), treat: num(s.exchangeCaps.treat, 0) };
         if (s.adCaps && typeof s.adCaps === "object") adCaps = { day: String(s.adCaps.day || ""), star: num(s.adCaps.star, 0), treat: num(s.adCaps.treat, 0) };
         ensureDayCaps();
-        if (s.season && typeof s.season === "object") { season.key = typeof s.season.key === "string" ? s.season.key : ""; season.pts = num(s.season.pts, 0); season.pass = !!s.season.pass; obj(s.season.claimed, season.claimed); }
+        if (s.dailyHighPaid && typeof s.dailyHighPaid === "object") obj(s.dailyHighPaid, dailyHighPaid);
+        if (s.weeklyAch && typeof s.weeklyAch === "object") { weeklyAch.week = typeof s.weeklyAch.week === "string" ? s.weeklyAch.week : ""; obj(s.weeklyAch.prog, weeklyAch.prog); obj(s.weeklyAch.claimed, weeklyAch.claimed); }
+        if (s.season && typeof s.season === "object") {
+          season.key = typeof s.season.key === "string" ? s.season.key : "";
+          /* Feedback 2 migration: tier thresholds doubled, so scale
+             earned points ×2 — current tier and claims stay identical,
+             nothing is lost and nothing becomes re-claimable. */
+          season.pts = num(s.season.pts, 0) * (s.season.v2 ? 1 : 2);
+          season.pass = !!s.season.pass;
+          obj(s.season.claimed, season.claimed);
+          season.v2 = true;
+          season.quests = (s.season.quests && typeof s.season.quests === "object") ? s.season.quests : null;
+        }
         seasonBeaconOwned = !!s.seasonBeaconOwned;
         freshStartDone = !!s.freshStartDone;
         ensureWeeklySystems(); ensureChallenges(); ensureSeason();
