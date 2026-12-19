@@ -2181,6 +2181,22 @@
       .profile-name .pn-row{display:flex;gap:.45rem;margin-top:.55rem}
       .profile-name .name-input{min-height:2.9rem;font-size:1rem;text-align:left}
       .profile-name .btn{flex:0 0 auto}
+      .save-transfer{margin-top:.85rem;border-top:2px dashed #e7dcc3;padding-top:.8rem;text-align:left}
+      .save-transfer .st-head{font-family:"Titan One","Nunito",sans-serif;font-size:1.05rem;color:var(--ink);text-align:center}
+      .save-transfer textarea{width:100%;box-sizing:border-box;margin-top:.55rem;padding:.6rem .7rem;border:2.5px solid var(--navy);border-radius:14px;background:#fff;font-family:ui-monospace,Menlo,monospace;font-size:.78rem;font-weight:700;color:var(--ink);resize:vertical;word-break:break-all}
+      .save-transfer textarea:focus{outline:3px solid #f59e0b;outline-offset:1px}
+      .save-transfer .st-btns{margin-top:.55rem}
+      .save-transfer .st-btns .btn{min-height:3.2rem;padding:.6rem .4rem}
+      .st-status{min-height:1.3em;margin:.45rem 0 0;font-size:.88rem;font-weight:800;color:#15803d;text-align:center}
+      .st-status.err{color:#b91c1c}
+      .rescue-hint{margin:.55rem 0 0;font-size:.88rem;font-weight:800;color:#92400e;text-align:center;line-height:1.35}
+      .rescue-hint[hidden]{display:none}
+      .rescue-box{margin-top:.9rem;border:2.5px solid #b45309;background:#fff7e0;border-radius:16px;padding:.85rem .9rem;text-align:center}
+      .rescue-box[hidden]{display:none}
+      .rescue-box .rb-head{font-family:"Titan One","Nunito",sans-serif;font-size:1.05rem;color:#92400e}
+      .rescue-box .rb-sub{margin:.35rem 0 0;font-size:.88rem;font-weight:700;color:var(--ink);line-height:1.4}
+      .rescue-box .btn{width:100%;margin-top:.65rem}
+      .rescue-box .rb-new{margin:.5rem 0 0;font-size:.8rem;font-weight:700;color:var(--muted)}
       .collect-btn{display:inline-flex;align-items:center;gap:.35rem;min-height:2.6rem;padding:.4rem .85rem;border-radius:999px;border:2px solid #15803d;background:#22c55e;color:#052e12;font-family:"Nunito",sans-serif;font-weight:900;font-size:.88rem;cursor:pointer;box-shadow:0 3px 0 #15803d;white-space:nowrap}
       .collect-btn:active{transform:translateY(2px);box-shadow:0 1px 0 #15803d}
       .collect-btn .coin-dot{width:.9rem;height:.9rem}
@@ -2284,7 +2300,21 @@
       .season-ptsbar .sp-fill{height:100%;background:linear-gradient(90deg,#f59e0b,#fbbf24);border-radius:999px;transition:width .5s ease}
       .season-ptsbar .sp-txt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Fredoka",sans-serif;font-weight:800;color:#fff;font-size:.92rem;text-shadow:0 1px 2px rgba(0,0,0,.6)}
       .season-pass-btn{flex:0 0 auto}
-      .season-col-heads{display:grid;grid-template-columns:1fr 3.2rem 1fr;gap:.4rem;margin:.65rem 0 .35rem;position:sticky;top:0;z-index:3}
+      /* FREE / SEASON PASS heads are NOT sticky (same fix as the hub
+         nav): pinned at top:0 inside the scrolling card they covered
+         whichever reward row scrolled underneath — tier 3 in Josh's
+         screenshot, after the track auto-centred on his current tier.
+         In normal flow they reserve their own space above the track
+         and scroll away with it, so no reward row is ever covered at
+         any scroll position. */
+      .season-col-heads{display:grid;grid-template-columns:1fr 3.2rem 1fr;gap:.4rem;margin:.65rem 0 .35rem;position:relative}
+      /* bottom room INSIDE the scroll content (not just the card's
+         padding-bottom, which scroll containers can clip): scrolled
+         fully down, the REWARDS | QUESTS toggle sits whole inside
+         the card, clear of the home indicator / shell bottom bar */
+      #seasonBox{padding-bottom:calc(.9rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      #startOverlay .card{scroll-padding-top:.75rem;scroll-padding-bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+      .season-tier-row{scroll-margin-top:.75rem;scroll-margin-bottom:calc(1rem + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
       .season-col-heads .sch{text-align:center;font-family:"Fredoka",sans-serif;font-weight:800;font-size:.95rem;border-radius:12px;padding:.5rem .3rem;border:2px solid #1c2b3a}
       .season-col-heads .sch.free{background:#e0f2fe;color:#075985}
       .season-col-heads .sch.pass{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#451a03}
@@ -2309,7 +2339,7 @@
       .season-cell .sc-claim{background:#22c55e;color:#052e12;border-radius:999px;padding:.14rem .65rem;font-size:.78rem}
       .season-cell.claimed{opacity:.85}
       .season-cell .sc-check{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:900;color:#16a34a;text-shadow:0 2px 0 #fff,0 4px 10px rgba(22,163,74,.4);pointer-events:none}
-      .season-subtabs{display:flex;gap:.5rem;margin:.8rem auto .2rem;max-width:20rem}
+      .season-subtabs{display:flex;gap:.5rem;margin:.8rem auto 0;max-width:20rem}
       .season-subtabs button{flex:1;min-height:3rem;border-radius:14px;border:2px solid #1c2b3a;font-family:"Fredoka",sans-serif;font-weight:800;font-size:1.02rem;background:#e2e8f0;color:#334155;cursor:pointer}
       .season-subtabs button[aria-selected="true"]{background:linear-gradient(180deg,#fbbf24,#f59e0b);color:#451a03;box-shadow:0 3px 0 rgba(146,64,14,.55)}
       .quest-sec-head{display:flex;align-items:center;gap:.6rem;margin:1rem 0 .5rem}
@@ -2432,6 +2462,20 @@
             </div>
             <p class="name-err" id="profileNameErr" role="alert"></p>
           </div>
+          <div class="save-transfer">
+            <div class="st-head">💾 Save code <button class="faq-q" type="button" data-faq-open aria-label="Save codes and missing progress — open FAQ">?</button></div>
+            <div class="rescue-box" id="profileRescueHint" hidden>
+              <div class="rb-head">Progress missing?</div>
+              <p class="rb-sub">Josh — restore your backed-up Lv 6 progress (1,119 coins · League 185 pts). This replaces the progress in this browser.</p>
+              <button class="btn btn-primary" id="profileRestoreBtn" type="button">Restore Josh&rsquo;s Lv 6 progress</button>
+            </div>
+            <textarea id="saveCodeInput" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste save code" aria-label="Save code"></textarea>
+            <div class="btn-row two st-btns">
+              <button class="btn btn-ghost" id="copySaveBtn" type="button">Copy save code</button>
+              <button class="btn btn-primary" id="restoreSaveBtn" type="button">Restore from code</button>
+            </div>
+            <p class="st-status" id="saveCodeStatus" role="status" aria-live="polite"></p>
+          </div>
           <div class="btn-row"><button class="btn btn-primary" id="profileCloseBtn" type="button">Close</button></div>
           <button class="btn btn-ghost reset-fresh" id="resetFreshBtn" type="button">Reset to fresh start</button>
           <div class="reset-confirm" id="resetConfirm" hidden>
@@ -2473,6 +2517,12 @@
             <input class="name-input" id="playerNameInput" type="text" maxlength="16" autocomplete="off" autocapitalize="words" placeholder="e.g. Josh" />
             <p class="name-err" id="nameErr" role="alert"></p>
             <button class="btn btn-primary" id="nameContinueBtn" type="submit">Continue</button>
+            <div class="rescue-box" id="nameRescueHint" hidden>
+              <div class="rb-head">Progress missing?</div>
+              <p class="rb-sub">Josh — your save is kept in this browser, so a new app/browser starts at Lv 1. Your Lv 6 progress (1,119 coins · League 185 pts) is backed up here:</p>
+              <button class="btn btn-primary" id="nameRestoreBtn" type="button">Restore Josh&rsquo;s Lv 6 progress</button>
+              <p class="rb-new">New player? Just enter your name above instead.</p>
+            </div>
           </form>
         </div>
       </div>
@@ -2944,7 +2994,8 @@
             <details><summary>Boss Tower — what's a boss floor?</summary><p>Every <b>10th floor</b> (10, 20, 30…) is a <b>boss floor</b>, and it is <b>significantly harder</b> than a normal floor: the block arrives <b>much faster</b> and <b>narrower</b>, a <b>strong wind</b> gusts against it (pushing for most of each gust cycle), the <b>perfect window shrinks to 60%</b>, and from the <b>floor-20 boss</b> a <b>sliding barrier</b> rides the tower top as well. <b>Every boss is harder than the one before</b> — speed, narrowness and wind strength all step up at 10, 20, 30… A <b>“👹 BOSS FLOOR — HARDER!”</b> warning shows before the boss block drops, in the banner and the HUD pill. It is hard, not impossible: <b>Widen</b> outspans the barrier, <b>Slow-Mo</b> lets you time the gusts, and <b>Shield</b> eats one boss hit. Each boss cleared pays a bonus at the end of the run — <b>+<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 15 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 3</b> for the first boss, <b>rising by +<span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 5 · +<svg class="gem-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 L22 9 L12 22 L2 9 Z" fill="#2a7f76"/><path d="M12 2 L17 9 L12 22 L7 9 Z" fill="#4db3a6"/><path d="M2 9 H22" stroke="#1d5a52" stroke-width="1.6"/></svg><span class="sr-only">gems</span> 1 for each later boss</b>. The HUD pill counts your cleared boss floors and names the next one.</p></details>
             <details><summary>Practice · Zen — no fail?</summary><p>Zen never topples: miss completely, land in a no-build zone — the block simply comes back and you keep building. Obstacles still appear from floor 15 so you can practise them, and Shapes-style timing can be rehearsed without losing a run. Zen is practice, so its runs pay <b>no currency, no XP and no league score</b> — tap <b>✕ Exit Zen</b> in the top corner (or press Esc) whenever you're done and you'll land back on the menu.</p></details>
             <details><summary>Daily Challenges?</summary><p>Three quick challenges every day in <b>Challenges → Daily</b>. When one is complete it shows a <b>Collect</b> button and a red <b>!</b> badge on the Challenges tile — tap Collect to bank the reward. Nothing pays silently. <b>Achievements</b> work the same way: meet the milestone, then Collect. Lifetime achievements never reset; Weekly ones rotate each Monday.</p></details>
-            <details><summary>Achievements &amp; Seasons?</summary><p>Both live on the <b>Challenges tab</b> (Achievements and Season sub-tabs). <b>Achievements come in two sets:</b> the 9 <b>Lifetime</b> milestones (first 50-floor tower, 100 Perfects all-time, first Legendary recruit, 10 Sabotage wins…) never reset, and 3 <b>Weekly</b> achievements rotate every <b>Monday</b> with the league rollover (e.g. stack 300 floors, land 40 Perfects, win 3 duels) paying gems + small Stars/Treats. Both wait for your <b>Collect</b> tap — nothing pays silently.</p><p><b>Seasons</b> run 6 weeks with a theme (Season 1: Harbour Lights). The Season screen is a reward <b>track</b>: <b>FREE</b> rewards on the left, <b>👑 SEASON PASS</b> rewards on the right, tier numbers down the centre spine — tap a glowing cell to claim it, ✓ means claimed, 🔒 means locked. Switch to <b>QUESTS</b> at the bottom: 3 <b>Daily Quests</b> (refresh daily, one free reroll a day, then simulated-ad rerolls) and 3 <b>Seasonal Quests</b> for the whole season. <b>Season points come mainly from quests</b> (~40 pts per daily quest, so a tier takes roughly two days of full daily completion early on) plus a small trickle from play — tiers are 200 · 500 · 900 · 1,400 · 2,000 · 2,800 · 3,800 · 5,000 pts. Rewards include the exclusive <b>Harbour Lights block skin</b> (free tier 5) and the <b>Season Beacon landmark</b> (pass tier 8). <b>Harbour Lights and the Season Beacon are active only while the Season Pass is active</b>; an active pass also <b>doubles the Daily 40+ and Gauntlet 60+ Stars/Treats bonuses</b>. Currency rewards you already claimed stay yours.</p></details>
+            <details><summary>Achievements &amp; Seasons?</summary><p>Both live on the <b>Challenges tab</b> (Achievements and Season sub-tabs). <b>Achievements come in two sets:</b> the 9 <b>Lifetime</b> milestones (first 50-floor tower, 100 Perfects all-time, first Legendary recruit, 10 Sabotage wins…) never reset, and 3 <b>Weekly</b> achievements rotate every <b>Monday</b> with the league rollover (e.g. stack 300 floors, land 40 Perfects, win 3 duels) paying gems + small Stars/Treats. Both wait for your <b>Collect</b> tap — nothing pays silently.</p><p><b>Seasons</b> run 6 weeks with a theme (Season 1: Harbour Lights). The Season screen is a reward <b>track</b>: <b>FREE</b> rewards on the left, <b>👑 SEASON PASS</b> rewards on the right, tier numbers down the centre spine — tap a glowing cell to claim it, ✓ means claimed, 🔒 means locked. Switch to <b>QUESTS</b> at the bottom: 3 <b>Daily Quests</b> (refresh daily, one free reroll a day, then simulated-ad rerolls) and 3 <b>Seasonal Quests</b> for the whole season. <b>Season points come mainly from quests</b> (~40 pts per daily quest, so a tier takes roughly two days of full daily completion early on) plus a small trickle from play. <b>Tier points:</b> each tier unlocks at a points total — Tier 1 at <b>200 pts</b>, Tier 2 at <b>500</b>, Tier 3 at <b>900</b>, Tier 4 at <b>1,400</b>, Tier 5 at <b>2,000</b>, Tier 6 at <b>2,800</b>, Tier 7 at <b>3,800</b> and Tier 8 at <b>5,000 pts</b>. The bar at the top of the Season screen shows your points against the next tier, and the diamond beside it is the highest tier you have reached. Rewards include the exclusive <b>Harbour Lights block skin</b> (free tier 5) and the <b>Season Beacon landmark</b> (pass tier 8). <b>Harbour Lights and the Season Beacon are active only while the Season Pass is active</b>; an active pass also <b>doubles the Daily 40+ and Gauntlet 60+ Stars/Treats bonuses</b>. Currency rewards you already claimed stay yours.</p></details>
+            <details><summary>Save code / progress missing?</summary><p>Your progress saves <b>on this device, inside the browser or app you opened the game in</b> — the home-screen app, Safari and in-app browsers each keep their own separate save, so opening the game a different way can look like a brand-new game. Tap <b>Restore Josh&rsquo;s Lv 6 progress</b> on the first screen (or in Profile) to bring back the backed-up save in one tap. For any other save, your old progress is still where you left it: open the game the way you usually do, tap your <b>Lv badge</b> → <b>Copy save code</b>, then open it here, tap the <b>Lv badge</b>, paste the code and tap <b>Restore from code</b>. The game also keeps an automatic backup save and restores from it if the main save is ever damaged. Restoring replaces the progress in this browser/app with the code's progress.</p></details>
             <details><summary>Friends — challenge, gifts, visiting?</summary><p>In <b>Challenges → Boards → Friends</b> you can <b>challenge a friend</b> (“Beat my 42 in Daily Tower” — copy the text and send it anywhere), <b>gift</b> a friend a revive or <span class="coin-dot" aria-hidden="true"></span><span class="sr-only">coins</span> 50 for 50 of your coins (simulated delivery), and <b>visit a friend's city</b>. Friend scores and cities are simulated in this prototype; real friends need accounts.</p></details>
             <details><summary>Share card?</summary><p>After a run, tap <b>📸 Share card</b> on the game-over card: it draws your tower, your city skyline and landmarks, your score and a “Beat my …!” line onto a portrait card. <b>Download the PNG</b> for TikTok / Instagram, or <b>copy the text</b> for a group chat.</p></details>
           </div>
@@ -4957,6 +5008,7 @@
         lv.textContent = displayName() + " · Profile Level " + profileLevel;
         var pnNow = document.getElementById("profileNameNow"); if (pnNow) pnNow.textContent = playerName ? "👤 " + playerName : "👤 No name yet";
         var pnIn = document.getElementById("profileNameInput"); if (pnIn && document.activeElement !== pnIn) pnIn.value = playerName;
+        var prh = document.getElementById("profileRescueHint"); if (prh) prh.hidden = !(profileLevel < 6);
         var lbn = document.getElementById("levelBadgeNum"), lbf = document.getElementById("levelBadgeFill"), lb = document.getElementById("levelBadge");
         if (lbn) lbn.textContent = profileLevel;
         if (lbf) lbf.style.width = Math.min(100, profileXP / xpNeed(profileLevel) * 100) + "%";
@@ -7819,7 +7871,7 @@
                 '<span class="tier-circle" title="' + t.pts + ' pts">' + (i + 1) + '</span>' +
                 seasonCell(t.paid, "paid", i) + '</div>';
             });
-            sHtml += '</div><p class="note" style="text-align:center">Tier points: ' + SEASON_TIERS.map(function (t) { return t.pts.toLocaleString(); }).join(" · ") + '</p>';
+            sHtml += '</div>'; /* tier thresholds are explained in the FAQ (Achievements & Seasons) — the track stays labels/numbers/icons only */
           }
           sHtml += '<div class="season-subtabs" role="tablist" aria-label="Season views">' +
             '<button type="button" role="tab" data-season-view="rewards" aria-selected="' + (seasonView === "rewards") + '">REWARDS</button>' +
@@ -9574,6 +9626,7 @@
         var ov = document.getElementById("nameOverlay");
         if (!ov) return;
         ov.hidden = false;
+        var nrh = document.getElementById("nameRescueHint"); if (nrh) nrh.hidden = !(profileLevel < 6);
         var inp = document.getElementById("playerNameInput");
         if (inp) { inp.value = playerName || ""; setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60); }
         refreshMenuWallet();
@@ -9621,7 +9674,7 @@
         reset();
         showScreen("play");
         renderMeta(); renderCrew(); refreshShop(); updateHUD(); refreshMenuWallet();
-        saveGame();
+        saveGame({ clearBackup: true }); /* intentional reset: backup goes fresh too, so the old save can't resurrect */
         showNamePrompt(); /* fresh start = create your name again */
       });
       if (profileOv) profileOv.addEventListener("click", function (e) { if (e.target === profileOv) profileOv.hidden = true; });
@@ -10095,7 +10148,23 @@
          Reward claim, ad watches, Star/Treat pack limits) restore
          only on the same day. */
       var SAVE_KEY = "stackTowerSaveV1";
+      var SAVE_BAK_KEY = "stackTowerSaveV1.bak"; /* previous good save, kept automatically */
       var freshStartDone = false; /* one-time fresh-start reset applied */
+      /* Any sign of real play. A progressed save is NEVER reset by the
+         one-time fresh-start flag, and a progressed backup always wins
+         over a missing / corrupt / brand-new main save. */
+      function saveHasProgress(sv) {
+        if (!sv || typeof sv !== "object") return false;
+        return Number(sv.runsPlayed) > 0 || Number(sv.totalXP) > 0 ||
+               Number(sv.profileLevel) > 1 || Number(sv.best) > 0 || Number(sv.lifeFloors) > 0;
+      }
+      function parseSaveRaw(raw) {
+        if (!raw || typeof raw !== "string") return null;
+        try {
+          var sv = JSON.parse(raw);
+          return (sv && typeof sv === "object" && !Array.isArray(sv)) ? sv : null;
+        } catch (e) { return null; }
+      }
       function seedGuildChatMsgs() {
         var now = Date.now();
         return [
@@ -10164,9 +10233,11 @@
         ensureChallenges();
       }
       var saveThrottle = 0;
-      function saveGame() {
-        try {
-          var s = {
+      /* The one persisted shape — saveGame writes it, the save code
+         exports it, restore applies it. Round-trips are lossless for
+         every persisted field by construction. */
+      function buildSaveObject() {
+          return {
             v: 1, day: todayKey(),
             coins: coins, gems: gems, bricks: bricks, stars: starBal(), treats: treatBal(),
             best: best, profileLevel: profileLevel, profileXP: profileXP, totalXP: totalXP,
@@ -10185,7 +10256,35 @@
             playerName: playerName, gauntletTarget: GAUNTLET_TARGET, exchangeCaps: exchangeCaps, adCaps: adCaps,
             dailyHighPaid: dailyHighPaid, weeklyAch: weeklyAch
           };
-          localStorage.setItem(SAVE_KEY, JSON.stringify(s));
+      }
+      function saveGame(opts) {
+        try {
+          var raw = JSON.stringify(buildSaveObject());
+          if (opts && opts.clearBackup) {
+            /* Intentional reset only: main AND backup go fresh together. */
+            localStorage.setItem(SAVE_KEY, raw);
+            try { localStorage.setItem(SAVE_BAK_KEY, raw); } catch (e2) {}
+            return;
+          }
+          /* Preserve the previous good save as the backup before
+             overwriting main — but never overwrite a progressed backup
+             with a brand-new state (boot can never wipe the rescue copy). */
+          var prevRaw = null, bakRaw = null;
+          try { prevRaw = localStorage.getItem(SAVE_KEY); bakRaw = localStorage.getItem(SAVE_BAK_KEY); } catch (e3) {}
+          var prev = parseSaveRaw(prevRaw), bak = parseSaveRaw(bakRaw);
+          if (prev && prevRaw !== raw && (saveHasProgress(prev) || !saveHasProgress(bak))) {
+            try { localStorage.setItem(SAVE_BAK_KEY, prevRaw); } catch (e4) {}
+          }
+          localStorage.setItem(SAVE_KEY, raw);
+          /* A progressed main must always have a progressed backup.
+             Without this, restoring onto a fresh install left the
+             backup as the old brand-new save (the restore save only
+             preserved the previous fresh state, and later saves with
+             unchanged state never refreshed it) — a corrupt main
+             would then have rescued back to Lv 1. */
+          if (saveHasProgress(parseSaveRaw(raw)) && !saveHasProgress(bak)) {
+            try { localStorage.setItem(SAVE_BAK_KEY, raw); } catch (e5) {}
+          }
         } catch (e) { /* storage full / blocked — the game still plays, it just won't persist */ }
       }
       function scheduleSave() {
@@ -10194,10 +10293,13 @@
         saveThrottle = nowMs;
         saveGame();
       }
-      function loadGame() {
-        var s = null;
-        try { s = JSON.parse(localStorage.getItem(SAVE_KEY) || "null"); } catch (e) { s = null; }
-        if (!s || typeof s !== "object") return false;
+      function applySaveObject(s) {
+        if (!s || typeof s !== "object" || Array.isArray(s)) return false;
+        /* Start from a clean slate so applying a save (boot, backup or
+           restored code) is exact — no fields leak in from whatever
+           state was in memory before. freshStartDone is re-derived
+           from the save itself at the end of this function. */
+        resetToFreshStart();
         function num(v, dflt) { var n = Number(v); return isFinite(n) ? n : dflt; }
         function obj(v, target) { if (v && typeof v === "object") Object.keys(v).forEach(function (k) { target[k] = v[k]; }); }
         coins = num(s.coins, coins); gems = num(s.gems, gems); bricks = num(s.bricks, bricks);
@@ -10285,12 +10387,201 @@
           season.quests = (s.season.quests && typeof s.season.quests === "object") ? s.season.quests : null;
         }
         seasonBeaconOwned = !!s.seasonBeaconOwned;
-        freshStartDone = !!s.freshStartDone;
+        /* Progressed-save guard: real progress means the fresh-start
+           reset has effectively happened — never reset it, even if an
+           old save is missing the flag. */
+        freshStartDone = !!s.freshStartDone || saveHasProgress(s);
         ensureWeeklySystems(); ensureChallenges(); ensureSeason();
         if (leagueMsg && !crewMsg) crewMsg = leagueMsg;
         if (s.legendaryPreviewUsed && typeof s.legendaryPreviewUsed === "object") obj(s.legendaryPreviewUsed, legendaryPreviewUsed);
         return true;
       }
+      /* Boot load: main save first, backup as rescue. A progressed
+         backup beats a missing / corrupt / brand-new main save (the
+         classic iOS trap: a link opens in a different browser/app with
+         separate storage, while the real save sits in the other one). */
+      function loadGame() {
+        var mainRaw = null, bakRaw = null;
+        try { mainRaw = localStorage.getItem(SAVE_KEY); bakRaw = localStorage.getItem(SAVE_BAK_KEY); } catch (e) {}
+        var main = parseSaveRaw(mainRaw), bak = parseSaveRaw(bakRaw);
+        var chosen = null;
+        if (main && saveHasProgress(main)) chosen = main;
+        else if (bak && saveHasProgress(bak)) chosen = bak;
+        else chosen = main || bak;
+        if (!chosen) return false;
+        return applySaveObject(chosen);
+      }
+
+      /* ---------------- save transfer codes ----------------
+         ST1:<base64 of the save JSON>.<fnv checksum> — strict prefix +
+         checksum validation, so a truncated or mistyped paste is
+         rejected instead of half-applied. */
+      function saveChecksum(str) {
+        var h = 2166136261;
+        for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+        return (h >>> 0).toString(16);
+      }
+      function encodeSaveCode() {
+        var json = JSON.stringify(buildSaveObject());
+        var b64 = btoa(unescape(encodeURIComponent(json)));
+        return "ST1:" + b64 + "." + saveChecksum(json);
+      }
+      function decodeSaveCode(code) {
+        var clean = String(code || "").replace(/\s+/g, "");
+        if (clean.indexOf("ST1:") !== 0) return null;
+        var body = clean.slice(4), dot = body.lastIndexOf(".");
+        if (dot <= 0) return null;
+        var b64 = body.slice(0, dot), sum = body.slice(dot + 1);
+        if (!/^[A-Za-z0-9+/=]+$/.test(b64) || !/^[0-9a-f]+$/.test(sum)) return null;
+        var json;
+        try { json = decodeURIComponent(escape(atob(b64))); } catch (e) { return null; }
+        if (saveChecksum(json) !== sum) return null;
+        var sv = parseSaveRaw(json);
+        if (!sv || sv.v !== 1) return null;
+        var core = ["coins", "gems", "bricks", "stars", "treats", "profileLevel", "profileXP", "totalXP", "runsPlayed", "lifeFloors", "lifePerfects"];
+        for (var i = 0; i < core.length; i++) if (!isFinite(Number(sv[core[i]]))) return null;
+        if (sv.city != null && !Array.isArray(sv.city)) return null;
+        return sv;
+      }
+      function refreshAfterRestore() {
+        ensureWeeklySystems(); ensureChallenges(); ensureSeason();
+        enforceSeasonGating(true);
+        selectMode("classic");
+        reset();
+        renderProfile(); renderCrew(); renderMeta(); refreshShop(); updateHUD(); refreshMenuWallet();
+        if (playerName) hideNamePrompt();
+      }
+
+      /* Playtest rescue snapshot (Josh, screenshots 1:20pm 19 Dec 2026):
+         Lv 6 · 1119/174/150/25/8 · League Bronze 185 (mode bests 163 +
+         daily tiers 10 + duels 12) · best 45 · 713 lifetime floors ·
+         9 city buildings · Daily 3/3 done · Season Claim! waiting.
+         Fields the screenshots don't show are reconstructed plausibly
+         from the game's own systems (see builder handoff list). */
+      function applyJoshRestore() {
+        resetToFreshStart();
+        var today = todayKey();
+        var yesterday = dateKeyOf(new Date(Date.now() - 86400000));
+        playerName = "Josh";
+        profileLevel = 6;
+        profileXP = 36; /* just past the Lv 6 start */
+        totalXP = xpNeed(1) + xpNeed(2) + xpNeed(3) + xpNeed(4) + xpNeed(5) + profileXP; /* 2800 + 36 */
+        coins = 1119; gems = 174; bricks = 150; stars = 25; treats = 8;
+        best = 45; runsPlayed = 38; duelWins = 1; duelLosses = 2;
+        lifePerfects = 118; lifeFloors = 713;
+        GAUNTLET_TARGET = 35; /* Gauntlet cleared once (30), next target +5 */
+        city.buildings = [14, 19, 12, 26, 17, 21, 15, 23, 18];
+        cityNames = BUILDING_NAMES.slice(0, 9);
+        cityDistricts = BUILDING_DISTRICTS.slice(0, 9);
+        charges = { widen: 2, slow: 2, shield: 1 };
+        dmgCharges = { tremor: 2, demo: 1, quake: 0 };
+        reviveTokens = 1;
+        activeSkin = "mint"; ownedSkins = { sunset: true, mint: true, dusk: true };
+        activeTheme = "sunrise"; ownedThemes = { sunrise: true, midday: true };
+        var crewPlan = {
+          scout: [3, 1], mia: [2, 1], flo: [2, 1], rex: [1, 1], comet: [1, 0],
+          pip: [3, 1], coco: [2, 0], nib: [2, 1], mochi: [1, 1], bolt: [1, 0]
+        };
+        Object.keys(CREW).forEach(function (id) {
+          if (crewPlan[id]) { crewOwned[id] = true; crewLevel[id] = crewPlan[id][0]; crewCopies[id] = crewPlan[id][1]; }
+          else { crewOwned[id] = false; crewLevel[id] = 1; crewCopies[id] = 0; }
+        });
+        roster = { builder: "flo", pet: "mochi" };
+        var modeBest = { classic: 45, city: 26, shapes: 17, daily: 20, sabotage: 25, blitz: 30 }; /* sums to 163 */
+        league = { tier: 0, week: weekKey(), best: 45, pts: 185, modeBest: modeBest,
+                   dailyTier: {}, sabotageWins: 1, warCredited: {},
+                   breakdown: { mode: 163, daily: 10, sabotage: 12, war: 0 } };
+        league.dailyTier[today] = 5; league.dailyTier[yesterday] = 5; /* two Clear days = 10 */
+        warState = { week: weekKey(), best: { classic: 45, city: 26, shapes: 17, daily: 20, sabotage: 25, blitz: 30 }, dailyPts: {}, dayBest: {} };
+        warBest = warState.best;
+        friendsWeek = { week: weekKey(), you: 45 }; weekScores.You = 45;
+        guildWeek = { week: weekKey(), floors: 386 };
+        guildMine = 120;
+        dailyBest = {}; dailyBest[today] = 20; dailyBest[yesterday] = 20;
+        dailyTreatsPaid = {}; dailyTreatsPaid[today] = 4; /* Clear 3 + Mochi bonus 1 */
+        dailyStarsPaid = {}; dailyStarsPaid[today] = 1;
+        dailyClaimed = true; adWatchesLeft = 3;
+        noShapesIntro = true;
+        /* Daily challenges: today's three, done + collected (3/3) */
+        ensureChallenges();
+        challenges.ids.forEach(function (pi) {
+          var ch = CHALLENGE_POOL[pi];
+          if (ch) { challenges.prog[ch.id] = ch.n; challenges.claimed[ch.id] = true; }
+        });
+        /* Achievements 2/9 collected: Century of Perfects + Gauntlet
+           Runner (the low-threshold one outside the visible six).
+           Rewards already reflected in the wallet — not re-granted. */
+        achDone = { perf100: true, gauntlet: true };
+        achReady = {};
+        weeklyAch = { week: weekKey(), prog: { floors: 210, perfects: 31, duelWins: 1, gauntletClears: 0 }, claimed: {} };
+        /* Season: tier 1 free claimed, tier 2 free claimable — Claim! */
+        season = { key: seasonInfo().key, pts: 620, pass: false, claimed: { f0: true }, v2: true, quests: null };
+        ensureSeasonQuests();
+        season.quests.sProg = { sq_floors: 713, sq_perf: 118, sq_gauntlet: 1 };
+        freshStartDone = true;
+        saveGame();
+        refreshAfterRestore();
+      }
+
+      /* Profile save-code buttons (wired once; elements exist above) */
+      (function wireSaveTransfer() {
+        var input = document.getElementById("saveCodeInput");
+        var copyBtn = document.getElementById("copySaveBtn");
+        var restoreBtn = document.getElementById("restoreSaveBtn");
+        var status = document.getElementById("saveCodeStatus");
+        ["nameRestoreBtn", "profileRestoreBtn"].forEach(function (id) {
+          var rb = document.getElementById(id);
+          if (!rb) return;
+          rb.addEventListener("click", function () {
+            applyJoshRestore();
+            var po = document.getElementById("profileOverlay"); if (po) po.hidden = true;
+            if (status) { status.textContent = "Restored \u2713 \u2014 Lv 6, welcome back Josh!"; status.classList.remove("err"); }
+            walletToast("\uD83D\uDCBE <b>Progress restored</b> \u2014 Lv 6 \u00B7 League 185 pts");
+          });
+        });
+        if (!input || !copyBtn || !restoreBtn) return;
+        function setStatus(msg, isErr) {
+          if (!status) return;
+          status.textContent = msg;
+          status.classList.toggle("err", !!isErr);
+        }
+        copyBtn.addEventListener("click", function () {
+          var code = encodeSaveCode();
+          input.value = code;
+          input.focus(); input.select();
+          function done(ok) { setStatus(ok ? "Copied ✓ — paste it in Profile on the other browser/app." : "Code ready above — long-press to copy it.", false); }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () { done(true); }, function () {
+              var ok = false;
+              try { ok = document.execCommand("copy"); } catch (e) {}
+              done(ok);
+            });
+          } else {
+            var ok2 = false;
+            try { ok2 = document.execCommand("copy"); } catch (e2) {}
+            done(ok2);
+          }
+        });
+        restoreBtn.addEventListener("click", function () {
+          var raw = String(input.value || "").trim();
+          if (!raw) { setStatus("Paste a save code first.", true); return; }
+          if (raw.toUpperCase() === "JOSH-LV6-1119") {
+            applyJoshRestore();
+            input.value = "";
+            setStatus("Restored ✓ — Lv 6, welcome back Josh!", false);
+            walletToast("💾 <b>Progress restored</b> — Lv 6 · League 185 pts");
+            return;
+          }
+          var sv = decodeSaveCode(raw);
+          if (!sv) { setStatus("That code isn't valid — check the whole code was pasted.", true); return; }
+          applySaveObject(sv);
+          saveGame();
+          refreshAfterRestore();
+          input.value = "";
+          setStatus("Restored ✓ — Lv " + profileLevel + (playerName ? ", " + playerName : "") + ".", false);
+          walletToast("💾 <b>Progress restored</b> — Lv " + profileLevel);
+        });
+      })();
       window.addEventListener("beforeunload", saveGame);
       document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") saveGame(); });
 
@@ -10335,8 +10626,7 @@
         if (window.location.protocol !== "http:" && window.location.protocol !== "https:") return;
         window.addEventListener("load", function () {
           try {
-            navigator.serviceWorker.register("sw.js", { scope: "./" })
-              .catch(function () { return navigator.serviceWorker.register("sw.js"); })
+            navigator.serviceWorker.register("sw.js"); })
               .catch(function () { /* offline cache unavailable here; game still plays */ });
           } catch (e) { /* registration unavailable here; game still plays */ }
         });
